@@ -12,6 +12,7 @@ class Letter extends Model
     protected $casts = [
         'letter_date' => 'date',
         'signers' => 'array',
+        'with_closing' => 'boolean',
     ];
 
     public const TYPES = [

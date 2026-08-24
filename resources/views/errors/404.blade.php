@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Halaman Tidak Ditemukan | ' . $site->site_name)
+@section('robots', 'noindex, nofollow')
 
 <section class="relative grid min-h-[70vh] place-items-center overflow-hidden px-4 pt-32 pb-20 sm:pt-40">
   <div class="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>

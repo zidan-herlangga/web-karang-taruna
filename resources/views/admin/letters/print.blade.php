@@ -5,25 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $letter->number ?? 'Draft' }} — {{ $letter->subject }}</title>
 @php
-    $papers = [
-        'a4' => ['w' => '210mm', 'h' => '297mm'],
-        'f4' => ['w' => '215mm', 'h' => '330mm'],
-        'letter' => ['w' => '216mm', 'h' => '279mm'],
-    ];
+    $papers = collect(\App\Models\Setting::PAPER_SIZES)
+        ->map(fn ($p) => ['w' => $p['w'] . 'cm', 'h' => $p['h'] . 'cm'])
+        ->all();
     $paper = $papers[$site->paper_size] ?? $papers['a4'];
+    $mt = (float) ($site->margin_top ?? 2.54);
+    $mr = (float) ($site->margin_right ?? 2.54);
+    $mb = (float) ($site->margin_bottom ?? 2.54);
+    $ml = (float) ($site->margin_left ?? 2.54);
     $kopGambar = (bool) $site->letterhead;
+    $font = ($site->letter_font ?? 'times') === 'arial'
+        ? 'Arial, Helvetica, sans-serif'
+        : 'Times New Roman, Times, serif';
 @endphp
 <style>
-    /* Mode kop gambar: margin kertas lebih ramping agar kop tampil lebar penuh area cetak */
+    /* Margin kertas mengikuti Pengaturan Situs di semua halaman.
+       Gambar kop di dalam area margin agar tidak terpotong printer. */
     @page {
         size: {{ $paper['w'] }} {{ $paper['h'] }};
-        margin: {{ $kopGambar ? '10mm 12mm 16mm' : '16mm 20mm 22mm 25mm' }};
+        margin: {{ $mt }}cm {{ $mr }}cm {{ $mb }}cm {{ $ml }}cm;
     }
 
     * { box-sizing: border-box; }
 
     body {
-        font-family: 'Times New Roman', Times, serif;
+        font-family: {{ $font }};
         font-size: 12pt;
         line-height: 1.6;
         color: #111;
@@ -35,13 +41,9 @@
         width: {{ $paper['w'] }};
         min-height: {{ $paper['h'] }};
         margin: 0 auto;
-        padding: {{ $kopGambar ? '0' : '14mm 18mm 20mm 22mm' }};
+        padding: {{ $mt }}cm {{ $mr }}cm {{ $mb }}cm {{ $ml }}cm;
         background: #fff;
         position: relative;
-    }
-
-    .content {
-        padding: {{ $kopGambar ? '3mm 9mm 9mm' : '0' }};
     }
 
     @media screen {
@@ -51,14 +53,15 @@
     @media print {
         body { background: #fff; }
         .sheet { width: auto; min-height: auto; padding: 0; margin: 0; box-shadow: none; }
-        .toolbar { display: none !important; }
+        .toolbar, .print-hint { display: none !important; }
     }
 
     .kop-img {
         display: block;
-        width: 100%;
         height: auto;
-        margin-bottom: 5mm;
+        /* Hampir menempel tepi kertas, disisakan jarak 3 mm */
+        width: calc(100% + {{ $mr + $ml - 0.6 }}cm);
+        margin: calc(-{{ $mt }}cm + 0.3cm) calc(-{{ $mr }}cm + 0.3cm) 0 calc(-{{ $ml }}cm + 0.3cm);
     }
 
     /* Kop surat */
@@ -75,14 +78,16 @@
     .kop-info { font-size: 10.5pt; line-height: 1.45; }
     .kop-info span { white-space: nowrap; }
 
-    /* Baris tanggal & data surat */
-    .tanggal { text-align: right; margin-top: 22px; }
-    .meta { border-collapse: collapse; margin-top: 6px; }
+    /* Baris data surat & tanggal */
+    .kepala-surat { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .tanggal { text-align: right; margin: 0; white-space: nowrap; }
+    .meta { border-collapse: collapse; margin: 0; }
     .meta td { vertical-align: top; padding: 1px 0; }
     .meta td:first-child { width: 90px; }
     .meta td:nth-child(2) { width: 14px; }
 
     .tujuan { margin-top: 20px; }
+    .salam { margin: 18px 0 0; }
     .isi { margin-top: 18px; text-align: justify; }
     .isi p { margin: 0 0 10px; }
 
@@ -93,7 +98,6 @@
     .ttd .jabatan { font-weight: normal; }
     .ttd .ruang { height: 68px; }
     .ttd .nama { font-weight: 700; text-decoration: underline; text-transform: uppercase; }
-    .ttd .nim-lain { font-size: 11pt; }
 
     .tembusan { margin-top: 30px; font-size: 12pt; }
     .tembusan ol { margin: 4px 0 0; padding-left: 26px; }
@@ -119,6 +123,15 @@
     }
     .btn-primary { background: #171717; color: #fff; border-color: #171717; }
     .btn:hover { opacity: 0.85; }
+
+    .print-hint {
+        position: fixed; top: 64px; right: 18px; z-index: 10;
+        max-width: 250px;
+        font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.5;
+        color: #525252;
+        background: #fff; border: 1px solid #e5e5e5; border-radius: 12px;
+        padding: 8px 12px; box-shadow: 0 6px 20px rgb(0 0 0 / 8%);
+    }
 </style>
 </head>
 <body>
@@ -127,6 +140,7 @@
     <a class="btn" href="{{ route('admin.surat.edit', $letter) }}">Edit</a>
     <button type="button" class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
 </div>
+<p class="print-hint">Tips: di dialog cetak, matikan opsi <strong>Headers and footers</strong> agar URL/tanggal tidak tercetak di tepi kertas.</p>
 
 <div class="sheet">
     @if ($letter->status !== 'terbit')
@@ -154,20 +168,28 @@
     </header>
     @endif
 
-    <div class="content">
-    {{-- Tanggal & identitas surat --}}
-    <p class="tanggal">{{ $letter->place ? $letter->place . ', ' : '' }}{{ $letter->letter_date->locale('id')->translatedFormat('d F Y') }}</p>
-
-    <table class="meta">
-        <tr><td>Nomor</td><td>:</td><td>{{ $letter->number ?? '(draft — belum bernomor)' }}</td></tr>
-        <tr><td>Lampiran</td><td>:</td><td>-</td></tr>
-        <tr><td>Perihal</td><td>:</td><td><strong>{{ $letter->subject }}</strong></td></tr>
-    </table>
+    {{-- Data surat & tanggal sejajar dalam satu baris flex --}}
+    <div class="kepala-surat">
+        <table class="meta">
+            <tr><td>Nomor</td><td>:</td><td>{{ $letter->number ?? '(draft — belum bernomor)' }}</td></tr>
+            <tr><td>Lampiran</td><td>:</td><td>{{ $letter->lampiran ?: '-' }}</td></tr>
+            <tr><td>Perihal</td><td>:</td><td><strong>{{ $letter->subject }}</strong></td></tr>
+        </table>
+        <p class="tanggal">{{ $letter->place ? $letter->place . ', ' : '' }}{{ $letter->letter_date->locale('id')->translatedFormat('d F Y') }}</p>
+    </div>
 
     {{-- Tujuan --}}
+    @php
+        $penerima = collect(preg_split('/[\r\n,]+/', (string) $letter->recipient_name))
+            ->map(fn ($s) => trim($s))
+            ->filter()
+            ->values();
+    @endphp
     <div class="tujuan">
-        Kepada Yth.<br>
-        <strong>{{ $letter->recipient_name }}</strong>
+        Kepada Yth.
+        @foreach ($penerima as $nama)
+            <br><strong>{{ $nama }}</strong>
+        @endforeach
         @if ($letter->recipient_detail)
             <br>{{ $letter->recipient_detail }}
         @endif
@@ -175,9 +197,11 @@
     </div>
 
     {{-- Isi --}}
-    <p style="margin-top:18px;">Dengan hormat,</p>
+    <p class="salam">Dengan hormat,</p>
     <div class="isi">{!! $letter->body !!}</div>
-    <p class="penutup">Demikian surat ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.</p>
+    @if ($letter->with_closing)
+      <p class="penutup">Demikian surat ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.</p>
+    @endif
 
     {{-- Tanda tangan --}}
     @php
@@ -228,7 +252,6 @@
         </div>
       @endif
     @endif
-    </div>{{-- /.content --}}
 </div>
 
 </body>

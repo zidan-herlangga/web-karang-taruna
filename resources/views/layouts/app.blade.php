@@ -5,15 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="{{ asset("Picture1.png") }}" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
-  <title>@yield('title', $site->site_name . ' - ' . $site->tagline)</title>
-  <meta name="description" content="@yield('description', Str::limit($site->hero_subtitle ?? $site->about_text, 155))" />
-  <link rel="canonical" href="{{ url()->current() }}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="{{ $site->site_name }}" />
-  <meta property="og:title" content="@yield('title', $site->site_name . ' - ' . $site->tagline)" />
-  <meta property="og:description" content="@yield('description', Str::limit($site->hero_subtitle ?? $site->about_text, 155))" />
-  <meta property="og:url" content="{{ url()->current() }}" />
-  <meta name="twitter:card" content="summary" />
+  @include('partials.seo')
   <script>
     (function () {
       try {
@@ -122,5 +114,11 @@
 
   @include('partials.footer')
   @include('partials.flash')
+
+  <button id="to-top" type="button" aria-label="Kembali ke atas">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/>
+    </svg>
+  </button>
 </body>
 </html>

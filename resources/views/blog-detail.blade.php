@@ -2,6 +2,46 @@
 
 @section('title', $post->title . ' | ' . $setting->site_name)
 @section('description', Str::limit($post->excerpt ?: strip_tags($post->content), 155))
+@section('og-type', 'article')
+@if ($post->image)
+    @section('og-image', $post->image_url)
+@endif
+
+@php
+    $articleJsonLd = array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => Str::limit($post->title, 110),
+        'description' => Str::limit($post->excerpt ?: strip_tags($post->content), 200),
+        'image' => $post->image ? [$post->image_url] : null,
+        'datePublished' => $post->published_at->toIso8601String(),
+        'dateModified' => $post->updated_at->toIso8601String(),
+        'inLanguage' => 'id-ID',
+        'mainEntityOfPage' => url()->current(),
+        'author' => [
+            '@type' => 'Person',
+            'name' => $post->author?->name ?? $setting->site_name,
+        ],
+        'publisher' => ['@id' => url('/') . '#organization'],
+    ], fn ($v) => $v !== null);
+
+    $breadcrumbJsonLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => route('blog')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title],
+        ],
+    ];
+@endphp
+
+@section('head')
+    <meta property="article:published_time" content="{{ $post->published_at->toIso8601String() }}" />
+    <meta property="article:modified_time" content="{{ $post->updated_at->toIso8601String() }}" />
+    <script type="application/ld+json">{!! json_encode($articleJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode($breadcrumbJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endsection
 
 <section class="relative overflow-hidden pb-12 pt-32 sm:pt-40">
   <div class="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>

@@ -356,6 +356,17 @@
     padding: 0.5rem 0.875rem;
 }
 
+/* Tombol terlihat aktif saat panelnya terbuka */
+.mega-item [data-mega-toggle][aria-expanded="true"] {
+    background: rgb(245 245 245); /* neutral-100 */
+    color: rgb(23 23 23); /* neutral-900 */
+}
+
+.dark .mega-item [data-mega-toggle][aria-expanded="true"] {
+    background: rgb(26 26 26); /* neutral-900 */
+    color: white;
+}
+
 .mega-item [data-mega-toggle][aria-expanded="true"] svg {
     transform: rotate(180deg);
 }
@@ -364,33 +375,97 @@
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    display: none;
-    margin-top: 1rem;
+    margin-top: 0.875rem;
     padding: 1.5rem;
-    border-radius: 1.5rem;
+    border-radius: 1.25rem;
     border: 1px solid rgb(229 229 229); /* neutral-200 */
-    background: rgb(255 255 255 / 0.96);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 32px 64px -24px rgb(23 23 23 / 0.28);
+    background: rgb(255 255 255 / 0.97);
+    backdrop-filter: blur(16px);
+    box-shadow:
+        0 1px 2px rgb(23 23 23 / 0.04),
+        0 32px 64px -24px rgb(23 23 23 / 0.28);
+
+    /* Sembunyi halus dua arah + tetap keluar dari urutan tab & hover */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.985);
+    transform-origin: top center;
+    transition:
+        opacity 0.18s ease,
+        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0.24s;
+
+    /* Panel tinggi tidak meluber layar — gulir di dalam */
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(212 212 212) transparent;
 }
 
 .dark .mega-panel {
     border-color: rgb(38 38 38); /* neutral-800 */
-    background: rgb(10 10 10 / 0.96);
-    box-shadow: 0 32px 64px -24px rgb(0 0 0 / 0.6);
+    background: rgb(10 10 10 / 0.97);
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.3),
+        0 32px 64px -24px rgb(0 0 0 / 0.6);
+    scrollbar-color: rgb(64 64 64) transparent;
+}
+
+.mega-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mega-panel::-webkit-scrollbar-thumb {
+    background: rgb(212 212 212); /* neutral-300 */
+    border-radius: 9999px;
+}
+
+.dark .mega-panel::-webkit-scrollbar-thumb {
+    background: rgb(64 64 64); /* neutral-700 */
+}
+
+/* Jembatan transparan: hover tidak putus saat kursor melintasi celah */
+.mega-panel::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -1.125rem;
+    height: 1.125rem;
 }
 
 .mega-item.open .mega-panel {
-    display: block;
-    animation: menu-drop 0.2s ease;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition:
+        opacity 0.18s ease,
+        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s;
 }
 
 .mega-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: rgb(163 163 163); /* neutral-400 */
+}
+
+/* Garis memudar menyambung heading dengan isi kolom */
+.mega-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgb(229 229 229), transparent);
+}
+
+.dark .mega-heading::after {
+    background: linear-gradient(to right, rgb(38 38 38), transparent);
 }
 
 .mega-link {
@@ -399,38 +474,65 @@
     align-items: center;
     gap: 0.625rem;
     border-radius: 0.75rem;
-    padding: 0.5rem 0.875rem;
+    padding: 0.5625rem 0.875rem;
     font-size: 0.875rem;
     font-weight: 500;
+    outline-offset: 2px;
     transition: background 0.15s ease, color 0.15s ease;
 }
 
 .mega-link::before {
     content: "";
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
     border-radius: 9999px;
     background: rgb(212 212 212); /* neutral-300 */
-    transition: background 0.15s ease;
+    transition: background 0.15s ease, transform 0.2s ease;
     flex-shrink: 0;
 }
 
-.mega-link:hover {
-    background: rgb(245 245 245); /* neutral-100 */
-    color: rgb(23 23 23);
+/* Panah kecil meluncur masuk saat hover/fokus */
+.mega-link::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: auto;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.dark .mega-link:hover {
+.mega-link:hover,
+.mega-link:focus-visible {
+    background: rgb(245 245 245); /* neutral-100 */
+    color: rgb(23 23 23); /* neutral-900 */
+}
+
+.dark .mega-link:hover,
+.dark .mega-link:focus-visible {
     background: rgb(23 23 23); /* neutral-900 */
     color: white;
 }
 
-.mega-link:hover::before {
+.mega-link:hover::before,
+.mega-link:focus-visible::before {
     background: rgb(23 23 23);
+    transform: scale(1.4);
 }
 
-.dark .mega-link:hover::before {
+.dark .mega-link:hover::before,
+.dark .mega-link:focus-visible::before {
     background: white;
+}
+
+.mega-link:hover::after,
+.mega-link:focus-visible::after {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 /* Varian panel kecil rata kanan (menu Tentang) */
@@ -438,6 +540,35 @@
     inset-inline: auto;
     right: 0;
     width: 18rem;
+    transform-origin: top right;
+}
+
+/* Halaman meredup tipis di belakang mega menu yang terbuka */
+@media (min-width: 768px) {
+    body.has-mega-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 40; /* di bawah header (z-50), di atas konten */
+        background: rgb(23 23 23 / 0.06);
+        backdrop-filter: blur(2px);
+        animation: menu-drop 0.2s ease;
+    }
+
+    .dark body.has-mega-open::after {
+        background: rgb(0 0 0 / 0.3);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mega-panel,
+    .mega-item.open .mega-panel,
+    .mega-link::after,
+    body.has-mega-open::after {
+        transition: none;
+        animation: none;
+        transform: none;
+    }
 }
 
 /* Menu mobile navbar - scrollbar tipis */
@@ -665,6 +796,78 @@ html {
 
     .preloader-bar span {
         width: 100%;
+    }
+}
+
+/* ============================================================
+   Tombol kembali ke atas
+   ============================================================ */
+#to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 45; /* di atas peredup mega menu, di bawah header */
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(229 229 229); /* neutral-200 */
+    background: rgb(255 255 255 / 0.9);
+    color: rgb(23 23 23);
+    box-shadow: 0 12px 32px -12px rgb(23 23 23 / 0.35);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s linear 0.25s,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.dark #to-top {
+    border-color: rgb(38 38 38); /* neutral-800 */
+    background: rgb(23 23 23 / 0.9);
+    color: white;
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
+
+#to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+#to-top.is-visible:hover {
+    border-color: rgb(23 23 23); /* neutral-900 */
+    transform: translateY(-2px);
+}
+
+.dark #to-top.is-visible:hover {
+    border-color: rgb(115 115 115); /* neutral-500 */
+}
+
+@media (min-width: 640px) {
+    #to-top {
+        right: 1.5rem;
+        bottom: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #to-top {
+        transition: opacity 0.2s ease, visibility 0s, background 0.15s ease, border-color 0.15s ease;
+        transform: none;
     }
 }
 

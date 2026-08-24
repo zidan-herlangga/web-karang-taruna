@@ -34,7 +34,7 @@
             </button>
 
             <div class="mega-panel">
-              <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr_1.4fr]">
+              <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_1.4fr]">
                 <div>
                   <p class="mega-heading">Divisi Kerja</p>
                   <ul class="mt-3 space-y-0.5">
@@ -57,7 +57,7 @@
                   </a>
                 </div>
                 @if ($navFeaturedProgram)
-                  <a href="{{ route('program.show', $navFeaturedProgram->slug) }}" class="group block overflow-hidden rounded-2xl border border-neutral-200 transition hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500">
+                  <a href="{{ route('program.show', $navFeaturedProgram->slug) }}" class="group block overflow-hidden rounded-2xl border border-neutral-200 transition hover:border-neutral-900 sm:col-span-2 lg:col-span-1 dark:border-neutral-800 dark:hover:border-neutral-500">
                     <img src="{{ $navFeaturedProgram->image_url }}" alt="" loading="lazy" class="aspect-video w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0" />
                     <div class="p-4">
                       <p class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Program Unggulan</p>
@@ -79,7 +79,7 @@
             </button>
 
             <div class="mega-panel">
-              <div class="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+              <div class="grid gap-x-8 gap-y-6 sm:grid-cols-[1fr_1.2fr]">
                 <div>
                   <p class="mega-heading">Jelajahi Foto</p>
                   <ul class="mt-3 space-y-0.5">

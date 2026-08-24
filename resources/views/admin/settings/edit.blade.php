@@ -55,7 +55,23 @@
     <h2 class="font-display text-lg font-semibold">Kop Surat &amp; Logo</h2>
     <p class="mt-1 text-sm text-neutral-500">Dipakai di surat resmi. Jika kop unggah sendiri terisi, kop otomatis tidak digunakan.</p>
     <div class="mt-5 grid gap-6 sm:grid-cols-2">
-      <x-a.select name="paper_size" label="Ukuran Kertas Surat" :options="['a4' => 'A4 (210 × 297 mm)', 'f4' => 'F4 / Folio (215 × 330 mm)', 'letter' => 'Letter (216 × 279 mm)']" :selected="$setting->paper_size ?? 'a4'" hint="Sesuaikan dengan kertas yang dipakai saat mencetak. F4 paling umum untuk surat dinas." />
+      <x-a.select name="paper_size" label="Ukuran Kertas Surat" :options="\App\Models\Setting::paperSizeOptions()" :selected="$setting->paper_size ?? 'a4'" hint="Sesuaikan dengan kertas yang dipakai saat mencetak. F4 paling umum untuk surat dinas." />
+      <div>
+        <p class="mb-1.5 block text-sm font-medium">Margin Kertas Surat <span class="font-normal text-neutral-400">(cm)</span></p>
+        <div class="grid grid-cols-4 gap-3">
+          @foreach (['margin_top' => 'Atas', 'margin_right' => 'Kanan', 'margin_bottom' => 'Bawah', 'margin_left' => 'Kiri'] as $field => $label)
+            <div>
+              <label for="{{ $field }}" class="mb-1 block text-xs text-neutral-500">{{ $label }}</label>
+              <input type="number" id="{{ $field }}" name="{{ $field }}" min="0.5" max="5" step="0.01"
+                     value="{{ old($field, $setting->{$field} ?? 2.54) }}"
+                     class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-neutral-900 {{ $errors->has($field) ? 'border-red-400' : '' }}" />
+              @error($field)<p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>@enderror
+            </div>
+          @endforeach
+        </div>
+        <p class="mt-1 text-xs text-neutral-400">Default Microsoft Word: 2,54 cm (1 inci) di semua sisi. Untuk surat dinas, kiri boleh dibuat 3 cm.</p>
+      </div>
+      <x-a.select name="letter_font" label="Font Surat" :options="['times' => 'Times New Roman (serif, standar)', 'arial' => 'Arial (sans-serif)']" :selected="$setting->letter_font ?? 'times'" hint="Dipakai untuk seluruh isi surat saat dicetak." />
       <div>
         <p class="mb-1.5 block text-sm font-medium">Gambar Kop Surat</p>
         @if ($setting->letterhead)

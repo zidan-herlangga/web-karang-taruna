@@ -38,7 +38,12 @@ class SettingController extends Controller
             'letterhead_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
             'remove_logo' => ['nullable', 'boolean'],
             'remove_letterhead' => ['nullable', 'boolean'],
-            'paper_size' => ['nullable', 'in:a4,f4,letter'],
+            'paper_size' => ['nullable', 'in:'.implode(',', array_keys(Setting::PAPER_SIZES))],
+            'letter_font' => ['nullable', 'in:times,arial'],
+            'margin_top' => ['required', 'numeric', 'between:0.5,5'],
+            'margin_right' => ['required', 'numeric', 'between:0.5,5'],
+            'margin_bottom' => ['required', 'numeric', 'between:0.5,5'],
+            'margin_left' => ['required', 'numeric', 'between:0.5,5'],
         ]);
 
         $setting = Setting::current();

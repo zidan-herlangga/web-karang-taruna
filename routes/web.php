@@ -8,6 +8,8 @@ use App\Http\Controllers\JoinController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProgramController;
+use App\Models\Post;
+use App\Models\Program;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -40,11 +42,33 @@ Route::post('/gabung', [JoinController::class, 'store'])->middleware('throttle:3
 Route::get('/sitemap.xml', function () {
     return response()
         ->view('sitemap', [
-            'programs' => \App\Models\Program::query()->orderBy('sort_order')->get(['slug']),
-            'posts' => \App\Models\Post::published()->orderByDesc('published_at')->get(['slug']),
+            'programs' => Program::query()->orderBy('sort_order')->get(['slug', 'updated_at']),
+            'posts' => Post::published()->orderByDesc('published_at')->get(['slug', 'published_at', 'updated_at']),
+            'latestPost' => Post::published()->latest('published_at')->first(['updated_at']),
         ])
         ->header('Content-Type', 'text/xml');
 })->name('sitemap');
+
+Route::get('/robots.txt', function () {
+    $lines = [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin/',
+        '',
+        'Sitemap: '.route('sitemap'),
+    ];
+
+    return response(implode("\n", $lines))
+        ->header('Content-Type', 'text/plain; charset=utf-8');
+})->name('robots');
+
+Route::get('/feed.xml', function () {
+    return response()
+        ->view('feed', [
+            'posts' => Post::published()->with('author:id,name')->orderByDesc('published_at')->limit(20)->get(),
+        ])
+        ->header('Content-Type', 'application/rss+xml; charset=utf-8');
+})->name('feed');
 
 /*
 |--------------------------------------------------------------------------
@@ -98,6 +122,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::middleware('can:akses-surat')->group(function () {
             Route::get('surat/{letter}/cetak', [Admin\LetterController::class, 'print'])->name('surat.print');
+            Route::get('surat/{letter}/pdf', [Admin\LetterController::class, 'pdf'])->name('surat.pdf');
             Route::post('surat/{letter}/terbitkan', [Admin\LetterController::class, 'publish'])->name('surat.publish');
             Route::resource('surat', Admin\LetterController::class)->except('show')->parameters(['surat' => 'letter']);
         });

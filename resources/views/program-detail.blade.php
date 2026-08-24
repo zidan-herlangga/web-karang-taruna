@@ -2,6 +2,25 @@
 
 @section('title', $program->title . ' | ' . $setting->site_name)
 @section('description', Str::limit($program->description, 155))
+@if ($program->image)
+    @section('og-image', $program->image_url)
+@endif
+
+@php
+    $breadcrumbJsonLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Program', 'item' => route('program')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $program->title],
+        ],
+    ];
+@endphp
+
+@section('head')
+    <script type="application/ld+json">{!! json_encode($breadcrumbJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endsection
 
 <section class="relative overflow-hidden pb-12 pt-32 sm:pt-40">
   <div class="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>

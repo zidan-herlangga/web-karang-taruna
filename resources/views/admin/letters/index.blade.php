@@ -60,6 +60,7 @@
             <td class="px-5 py-4">
               <div class="flex justify-end gap-3 text-xs whitespace-nowrap">
                 <a href="{{ route('admin.surat.print', $letter) }}" target="_blank" class="font-medium underline-offset-4 hover:underline">Cetak</a>
+                <a href="{{ route('admin.surat.pdf', $letter) }}" class="font-medium underline-offset-4 hover:underline">PDF</a>
                 @if ($letter->status === 'draft')
                   <form action="{{ route('admin.surat.publish', $letter) }}" method="POST" onsubmit="return confirm('Terbitkan surat ini? Nomor akan dikunci.')">
                     @csrf

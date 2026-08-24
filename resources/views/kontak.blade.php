@@ -3,6 +3,27 @@
 @section('title', 'Kontak & Gabung | ' . $setting->site_name)
 @section('description', 'Hubungi ' . $setting->site_name . ': alamat sekretariat, email, telepon, dan formulir pendaftaran anggota baru Desa Sukamaju.')
 
+@if ($faqs->isNotEmpty())
+    @php
+        $faqJsonLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $faqs->map(fn ($faq) => [
+                '@type' => 'Question',
+                'name' => $faq->question,
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => strip_tags($faq->answer),
+                ],
+            ])->all(),
+        ];
+    @endphp
+
+    @section('head')
+        <script type="application/ld+json">{!! json_encode($faqJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @endsection
+@endif
+
 <section class="relative overflow-hidden pb-14 pt-32 sm:pt-40">
   <div class="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6">

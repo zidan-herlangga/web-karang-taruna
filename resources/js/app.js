@@ -6,19 +6,26 @@
   /* ---------- 0. Loading screen & progress navigasi ---------- */
   var preloader = document.getElementById("preloader");
   if (preloader) {
+    var preloaderShownAt = Date.now();
+    var PRELOADER_MIN_MS = 600; // pasti sempat terlihat walau halaman termuat kilat
+
     var hidePreloader = function () {
       if (!preloader.parentNode) return;
-      preloader.classList.add("is-done");
+      var wait = Math.max(0, PRELOADER_MIN_MS - (Date.now() - preloaderShownAt));
       setTimeout(function () {
-        if (preloader.parentNode) preloader.remove();
-      }, 600);
+        if (!preloader.parentNode) return;
+        preloader.classList.add("is-done");
+        setTimeout(function () {
+          if (preloader.parentNode) preloader.remove();
+        }, 600);
+      }, wait);
     };
 
     if (document.readyState === "complete") {
       hidePreloader();
     } else {
       window.addEventListener("load", hidePreloader);
-      setTimeout(hidePreloader, 3000);
+      setTimeout(hidePreloader, 3000); /* gagal aman bila load lambat */
     }
   }
 
@@ -79,6 +86,8 @@
       iconClose.classList.toggle("hidden", !open);
     }
     if (menuToggle) menuToggle.setAttribute("aria-expanded", String(open));
+    // Kunci gulir halaman saat menu mobile terbuka
+    document.body.style.overflow = open ? "hidden" : "";
   }
 
   if (menuToggle && mobileMenu) {
@@ -103,7 +112,14 @@
       if (delay) el.style.setProperty("--rd", delay + "ms");
     });
 
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    // Saat reload / back-forward, konten langsung tampil tanpa animasi ulang
+    // agar refresh tidak terkesan "halaman belum terrender".
+    var navEntry =
+      performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var isRepeatVisit =
+      navEntry && (navEntry.type === "reload" || navEntry.type === "back_forward");
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window) || isRepeatVisit) {
       revealEls.forEach(function (el) {
         el.classList.add("is-visible");
       });
@@ -410,12 +426,16 @@
     import("./editor");
   }
 
-  /* ---------- 9. Mega menu (desktop) ---------- */
+  /* ---------- 10. Mega menu (desktop) ---------- */
   var megaItems = Array.prototype.slice.call(document.querySelectorAll("[data-mega-item]"));
   var megaCloseTimer = null;
 
   function isDesktop() {
     return window.innerWidth >= 768;
+  }
+
+  function setMegaBackdrop(open) {
+    document.body.classList.toggle("has-mega-open", open && isDesktop());
   }
 
   function closeAllMega() {
@@ -425,6 +445,7 @@
       var btn = item.querySelector("[data-mega-toggle]");
       if (btn) btn.setAttribute("aria-expanded", "false");
     });
+    setMegaBackdrop(false);
   }
 
   function openMega(item) {
@@ -439,6 +460,7 @@
     item.classList.add("open");
     var btn = item.querySelector("[data-mega-toggle]");
     if (btn) btn.setAttribute("aria-expanded", "true");
+    setMegaBackdrop(true);
   }
 
   if (megaItems.length) {
@@ -479,6 +501,32 @@
     });
     window.addEventListener("resize", function () {
       if (!isDesktop()) closeAllMega();
+    });
+  }
+
+  /* ---------- 11. Tombol kembali ke atas ---------- */
+  var toTop = document.getElementById("to-top");
+  if (toTop) {
+    var toTopTick = false;
+    var updateToTop = function () {
+      toTopTick = false;
+      toTop.classList.toggle("is-visible", window.scrollY > 480);
+    };
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!toTopTick) {
+          toTopTick = true;
+          requestAnimationFrame(updateToTop);
+        }
+      },
+      { passive: true }
+    );
+    updateToTop();
+
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
   }
 
