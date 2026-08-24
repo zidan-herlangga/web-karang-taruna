@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami | Karang Taruna Tunas Muda</title>
+  <meta name="description" content="Mengenal lebih dekat Karang Taruna Tunas Muda: sejarah, visi misi, nilai, dan susunan pengurus organisasi kepemudaan Desa Sukamaju." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23171717'/%3E%3Ctext x='50' y='70' font-family='Arial' font-size='48' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ETM%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("kt-theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50">
+    <div class="header-shell bg-white/80 backdrop-blur-md transition-shadow duration-300 dark:bg-neutral-950/80">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Navigasi utama">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-neutral-900 font-display text-sm font-bold text-white dark:bg-white dark:text-neutral-900">TM</span>
+          <span class="font-display text-lg font-bold tracking-tight">Tunas<span class="text-neutral-400 dark:text-neutral-500">Muda</span></span>
+        </a>
+
+        <ul class="hidden items-center gap-8 md:flex">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="tentang.html" class="nav-link nav-active">Tentang</a></li>
+          <li><a href="program.html" class="nav-link">Program</a></li>
+          <li><a href="galeri.html" class="nav-link">Galeri</a></li>
+          <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Ganti tema terang/gelap"
+            class="grid size-10 place-items-center rounded-full border border-neutral-200 transition hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="hidden size-[18px] dark:block">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-[18px] dark:hidden">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+            </svg>
+          </button>
+
+          <a href="kontak.html" class="hidden items-center gap-1.5 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700 sm:inline-flex dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200">
+            Gabung
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
+          </a>
+
+          <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi"
+            class="grid size-10 place-items-center rounded-full border border-neutral-200 transition hover:border-neutral-900 md:hidden dark:border-neutral-800 dark:hover:border-neutral-500">
+            <svg id="icon-menu-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            <svg id="icon-menu-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="hidden size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-menu" class="mobile-menu md:hidden">
+        <ul class="space-y-1 px-4 pb-6 pt-2">
+          <li><a href="index.html" class="block rounded-xl px-4 py-3 text-sm font-medium transition hover:bg-neutral-100 dark:hover:bg-neutral-900">Beranda</a></li>
+          <li><a href="tentang.html" class="block rounded-xl bg-neutral-100 px-4 py-3 text-sm font-semibold dark:bg-neutral-900">Tentang</a></li>
+          <li><a href="program.html" class="block rounded-xl px-4 py-3 text-sm font-medium transition hover:bg-neutral-100 dark:hover:bg-neutral-900">Program</a></li>
+          <li><a href="galeri.html" class="block rounded-xl px-4 py-3 text-sm font-medium transition hover:bg-neutral-100 dark:hover:bg-neutral-900">Galeri</a></li>
+          <li><a href="kontak.html" class="block rounded-xl px-4 py-3 text-sm font-medium transition hover:bg-neutral-100 dark:hover:bg-neutral-900">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HEADER HALAMAN ================= -->
+    <section class="relative overflow-hidden pb-14 pt-32 sm:pt-40">
+      <div class="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="reveal text-xs font-medium uppercase tracking-[0.22em] text-neutral-400">
+          <a href="index.html" class="transition hover:text-neutral-900 dark:hover:text-white">Beranda</a>
+          <span class="mx-2">/</span>Tentang Kami
+        </p>
+        <h1 class="reveal mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl" data-delay="100">
+          Dari lapangan kosong, tumbuh sebuah <em class="font-accent font-normal italic">gerakan.</em>
+        </h1>
+        <p class="reveal mt-6 max-w-2xl leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
+          Sejak 1998, Karang Taruna Tunas Muda tumbuh bersama generasi muda Desa Sukamaju —
+          dari sekadar anak-anak yang main bola di lapangan, menjadi organisasi yang berprestasi
+          hingga tingkat provinsi.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= SEJARAH ================= -->
+    <section class="border-t border-neutral-200 dark:border-neutral-800">
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:py-28">
+        <div class="lg:sticky lg:top-28 lg:self-start">
+          <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
+            <span class="h-px w-8 bg-current"></span>(01) — Sejarah
+          </p>
+          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl" data-delay="100">
+            Hampir tiga dekade berkarya tanpa henti.
+          </h2>
+          <p class="reveal mt-5 leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
+            Perjalanan kami bukan cerita instan. Setiap tahun meninggalkan jejak — kegiatan,
+            prestasi, dan generasi yang tumbuh bersama organisasi ini.
+          </p>
+          <div class="reveal mt-8 overflow-hidden rounded-[2rem] border border-neutral-200 dark:border-neutral-800" data-delay="300">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop"
+                 alt="Diskusi tim karang taruna" loading="lazy"
+                 class="aspect-[16/10] w-full object-cover grayscale transition duration-500 hover:grayscale-0" />
+          </div>
+        </div>
+
+        <ol class="relative space-y-12 border-l border-neutral-200 pl-8 sm:pl-10 dark:border-neutral-800">
+          <li class="reveal relative">
+            <span class="absolute -left-10 top-1 size-[18px] rounded-full border-[5px] border-white bg-neutral-900 sm:-left-12 dark:border-neutral-950 dark:bg-white"></span>
+            <p class="font-display text-sm font-bold tracking-[0.2em] text-neutral-400">1998</p>
+            <h3 class="mt-1.5 font-display text-lg font-semibold">Awal mula di lapangan desa</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+              Lima belas pemuda sepakat membentuk wadah agar kegiatan remaja desa lebih
+              terarah. Nama "Tunas Muda" dipilih sebagai doa agar generasi desa terus tumbuh.
+            </p>
+          </li>
+          <li class="reveal relative" data-delay="100">
+            <span class="absolute -left-10 top-1 size-[18px] rounded-full border-[5px] border-white bg-neutral-900 sm:-left-12 dark:border-neutral-950 dark:bg-white"></span>
+            <p class="font-display text-sm font-bold tracking-[0.2em] text-neutral-400">2004</p>
+            <h3 class="mt-1.5 font-display text-lg font-semibold">Sanggar seni dibuka untuk umum</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+              Latihan tari jaipong dan musik mulai rutin digelar di balai desa, menjadi cikal
+              bakai Sanggar Seni Tunas yang aktif sampai sekarang.
+            </p>
+          </li>
+          <li class="reveal relative" data-delay="200">
+            <span class="absolute -left-10 top-1 size-[18px] rounded-full border-[5px] border-white bg-neutral-900 sm:-left-12 dark:border-neutral-950 dark:bg-white"></span>
+            <p class="font-display text-sm font-bold tracking-[0.2em] text-neutral-400">2011</p>
+            <h3 class="mt-1.5 font-display text-lg font-semibold">Juara II LKK Tingkat Kabupaten</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+              Prestasi pertama di ajang Lomba Karang Taruna kabupaten membuka jalan kami ke
+              kompetisi tingkat yang lebih tinggi.
+            </p>
+          </li>
+          <li class="reveal relative" data-delay="300">
+            <span class="absolute -left-10 top-1 size-[18px] rounded-full border-[5px] border-white bg-neutral-900 sm:-left-12 dark:border-neutral-950 dark:bg-white"></span>
+            <p class="font-display text-sm font-bold tracking-[0.2em] text-neutral-400">2018</p>
+            <h3 class="mt-1.5 font-display text-lg font-semibold">Kelas Belajar Gratis dimulai</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+             Menjawab kebutuhan anak-anak desa, bimbel gratis digelar tiap akhir pekan.
+             Alumninya kini banyak yang kembali jadi relawan pengajar.
+            </p>
+          </li>
+          <li class="reveal relative" data-delay="400">
+            <span class="absolute -left-10 top-1 size-[18px] rounded-full border-[5px] border-white bg-neutral-900 sm:-left-12 dark:border-neutral-950 dark:bg-white"></span>
+            <p class="font-display text-sm font-bold tracking-[0.2em] text-neutral-400">2023</p>
+            <h3 class="mt-1.5 font-display text-lg font-semibold">Karang Taruna Teladan Provinsi</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+              Juara II seleksi karang taruna teladan tingkat provinsi — bukti bahwa gerakan
+              kecil dari kampung bisa dinilai setara di panggung besar.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= VISI MISI ================= -->
+    <section class="border-t border-neutral-200 dark:border-neutral-800">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
+          <span class="h-px w-8 bg-current"></span>(02) — Visi &amp; Misi
+        </p>
+        <div class="mt-10 grid gap-6 lg:grid-cols-5">
+          <div class="reveal relative overflow-hidden rounded-3xl bg-neutral-900 p-8 text-white sm:p-10 lg:col-span-2 dark:bg-white dark:text-neutral-900">
+            <div class="bg-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+            <div class="relative">
+              <h3 class="font-display text-sm font-bold uppercase tracking-[0.22em] opacity-60">Visi</h3>
+              <p class="mt-5 font-display text-2xl font-semibold leading-snug sm:text-3xl">
+                Menjadi wadah pembinaan generasi muda yang berkarakter, berdaya saing,
+                dan berkontribusi nyata bagi desa.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal rounded-3xl border border-neutral-200 p-8 sm:p-10 lg:col-span-3 dark:border-neutral-800" data-delay="150">
+            <h3 class="font-display text-sm font-bold uppercase tracking-[0.22em] text-neutral-400">Misi</h3>
+            <ol class="mt-6 space-y-5">
+              <li class="flex gap-4">
+                <span class="font-display text-xl font-bold text-neutral-300 dark:text-neutral-700">01.</span>
+                <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  Menyelenggarakan pembinaan kepemudaan berbasis minat dan bakat anggota.
+                </p>
+              </li>
+              <li class="flex gap-4">
+                <span class="font-display text-xl font-bold text-neutral-300 dark:text-neutral-700">02.</span>
+                <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  Mengembangkan potensi ekonomi kreatif dan digital literacy anak muda desa.
+                </p>
+              </li>
+              <li class="flex gap-4">
+                <span class="font-display text-xl font-bold text-neutral-300 dark:text-neutral-700">03.</span>
+                <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  Menjalin solidaritas melalui aksi sosial, keagamaan, dan pelestarian budaya.
+                </p>
+              </li>
+              <li class="flex gap-4">
+                <span class="font-display text-xl font-bold text-neutral-300 dark:text-neutral-700">04.</span>
+                <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                  Menjadi mitra strategis pemerintah desa dalam pembangunan masyarakat.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Nilai -->
+        <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal rounded-3xl border border-neutral-200 p-7 transition duration-300 hover:-translate-y-1 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+            <h4 class="mt-4 font-display text-lg font-semibold">Solidaritas</h4>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">Satu untuk kampung, kampung untuk satu sama lain.</p>
+          </div>
+          <div class="reveal rounded-3xl border border-neutral-200 p-7 transition duration-300 hover:-translate-y-1 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/></svg>
+            <h4 class="mt-4 font-display text-lg font-semibold">Kreativitas</h4>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">Ide baru selalu lebih utama daripada "yang biasa".</p>
+          </div>
+          <div class="reveal rounded-3xl border border-neutral-200 p-7 transition duration-300 hover:-translate-y-1 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            <h4 class="mt-4 font-display text-lg font-semibold">Kontribusi</h4>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">Bergerak bukan untuk diri sendiri, tapi untuk warga.</p>
+          </div>
+          <div class="reveal rounded-3xl border border-neutral-200 p-7 transition duration-300 hover:-translate-y-1 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-7"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0"/></svg>
+            <h4 class="mt-4 font-display text-lg font-semibold">Profesionalisme</h4>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">Organisasi kampung pun dikelola dengan serius.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STRUKTUR PENGURUS ================= -->
+    <section class="border-t border-neutral-200 dark:border-neutral-800">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <div class="max-w-2xl">
+          <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
+            <span class="h-px w-8 bg-current"></span>(03) — Kepengurusan
+          </p>
+          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl" data-delay="100">
+            Orang-orang di balik layar.
+          </h2>
+          <p class="reveal mt-5 leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
+            Masa bakti 2023–2026, dipilih secara demokratis melalui musyawarah besar
+            anggota yang digelar setiap tiga tahun.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4">
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">HS</span>
+            <h4 class="mt-4 font-display text-base font-semibold">H. Suryana</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Pembina</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="100">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-900 font-display text-lg font-bold text-white dark:bg-white dark:text-neutral-900">RP</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Raka Pratama</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Ketua Umum</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="200">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">DR</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Dina Rahma</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Wakil Ketua</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="300">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">FN</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Fajar Nugraha</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Sekretaris</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">SM</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Sari Melati</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Bendahara</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="100">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">BS</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Bayu Setiawan</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Koord. Olahraga</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="200">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">NP</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Nadia Puspita</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Koord. Seni &amp; Budaya</p>
+          </div>
+          <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" data-delay="300">
+            <span class="mx-auto grid size-16 place-items-center rounded-full bg-neutral-100 font-display text-lg font-bold transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">IR</span>
+            <h4 class="mt-4 font-display text-base font-semibold">Ilham Ramadhan</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">Koord. Sosial</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-neutral-900 font-display text-sm font-bold text-white dark:bg-white dark:text-neutral-900">TM</span>
+            <span class="font-display text-lg font-bold tracking-tight">Tunas<span class="text-neutral-400 dark:text-neutral-500">Muda</span></span>
+          </a>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+            Organisasi kepemudaan Desa Sukamaju, Kecamatan Cibinong. Bergerak di bidang
+            olahraga, seni budaya, pendidikan, sosial, keagamaan, dan lingkungan sejak 1998.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href="#" class="rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-medium transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:hover:border-white dark:hover:bg-white dark:hover:text-neutral-900">Instagram</a>
+            <a href="#" class="rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-medium transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:hover:border-white dark:hover:bg-white dark:hover:text-neutral-900">TikTok</a>
+            <a href="#" class="rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-medium transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:hover:border-white dark:hover:bg-white dark:hover:text-neutral-900">YouTube</a>
+            <a href="#" class="rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-medium transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:hover:border-white dark:hover:bg-white dark:hover:text-neutral-900">WhatsApp</a>
+          </div>
+        </div>
+
+        <nav class="md:col-span-2" aria-label="Navigasi footer">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Navigasi</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="index.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Beranda</a></li>
+            <li><a href="tentang.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Tentang</a></li>
+            <li><a href="program.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Program</a></li>
+            <li><a href="galeri.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Galeri</a></li>
+            <li><a href="kontak.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <nav class="md:col-span-2" aria-label="Program footer">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Program</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="program.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Tunas Cup</a></li>
+            <li><a href="program.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Sanggar Seni</a></li>
+            <li><a href="program.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Kelas Belajar</a></li>
+            <li><a href="program.html" class="text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Tunas Suka Bakti</a></li>
+          </ul>
+        </nav>
+
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Sekretariat</h3>
+          <ul class="mt-4 space-y-3 text-sm text-neutral-500 dark:text-neutral-400">
+            <li class="flex items-start gap-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="mt-0.5 size-4 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+              Jl. Raya Sukamaju No. 12, Cibinong, Jawa Barat 16913
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="mt-0.5 size-4 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+              hello@tunasmuda.or.id
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="mt-0.5 size-4 shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+              0812-3456-7890
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row dark:border-neutral-800 dark:text-neutral-400">
+        <p>&#169; <span id="year">2026</span> Karang Taruna Tunas Muda. Hak cipta dilindungi.</p>
+        <p>Mockup desain — dibuat dengan Tailwind CSS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

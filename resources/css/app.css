@@ -1,0 +1,693 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+/* Mode gelap berbasis kelas .dark (bukan prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-accent: 'Instrument Serif', ui-serif, Georgia, serif;
+}
+
+/* ============================================================
+   Komponen bersama — port dari desain statis
+   ============================================================ */
+
+/* Header / navbar */
+.header-shell {
+    border-bottom: 1px solid transparent;
+}
+
+.header-shell.scrolled {
+    border-color: rgb(229 229 229); /* neutral-200 */
+    box-shadow: 0 8px 30px -18px rgb(23 23 23 / 0.25);
+}
+
+.dark .header-shell.scrolled {
+    border-color: rgb(38 38 38); /* neutral-800 */
+    box-shadow: 0 8px 30px -18px rgb(0 0 0 / 0.6);
+}
+
+.nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(115 115 115); /* neutral-500 */
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: rgb(23 23 23); /* neutral-900 */
+}
+
+.dark .nav-link:hover {
+    color: rgb(245 245 245); /* neutral-100 */
+}
+
+.nav-link.nav-active {
+    color: rgb(23 23 23);
+    font-weight: 600;
+}
+
+.dark .nav-link.nav-active {
+    color: white;
+}
+
+/* Menu mobile */
+.mobile-menu {
+    display: none;
+}
+
+.mobile-menu.open {
+    display: block;
+    animation: menu-drop 0.25s ease;
+}
+
+@keyframes menu-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Latar grid hero */
+.bg-grid {
+    background-image:
+        linear-gradient(to right, rgb(23 23 23 / 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(23 23 23 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.dark .bg-grid {
+    background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+}
+
+.mask-fade {
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 100%);
+}
+
+/* Marquee kategori */
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/* Filter galeri */
+.filter-btn {
+    border-radius: 9999px;
+    border: 1px solid rgb(212 212 212); /* neutral-300 */
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: rgb(23 23 23);
+}
+
+.filter-btn.is-active {
+    background: rgb(23 23 23);
+    border-color: rgb(23 23 23);
+    color: white;
+}
+
+.dark .filter-btn {
+    border-color: rgb(64 64 64); /* neutral-700 */
+}
+
+.dark .filter-btn:hover {
+    border-color: white;
+}
+
+.dark .filter-btn.is-active {
+    background: white;
+    border-color: white;
+    color: rgb(23 23 23);
+}
+
+/* Peta embed */
+.map-frame iframe {
+    filter: grayscale(1);
+    transition: filter 0.3s ease;
+}
+
+.map-frame:hover iframe {
+    filter: grayscale(0);
+}
+
+/* Angka tabular */
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Lightbox galeri */
+.lightbox {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+}
+
+.lightbox-img {
+    transform: scale(0.97);
+    transition: transform 0.2s ease;
+}
+
+.lightbox.open .lightbox-img {
+    transform: scale(1);
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.7s ease var(--rd, 0ms),
+        transform 0.7s ease var(--rd, 0ms);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ============================================================
+   Prose artikel (konten TinyMCE)
+   ============================================================ */
+.prose-article > * + * {
+    margin-top: 1.25em;
+}
+
+.prose-article h1,
+.prose-article h2,
+.prose-article h3,
+.prose-article h4 {
+    color: rgb(23 23 23); /* neutral-900 */
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-top: 1.75em;
+}
+
+.dark .prose-article h1,
+.dark .prose-article h2,
+.dark .prose-article h3,
+.dark .prose-article h4 {
+    color: rgb(245 245 245); /* neutral-100 */
+}
+
+.prose-article h1 { font-size: 2rem; }
+.prose-article h2 { font-size: 1.6rem; }
+.prose-article h3 { font-size: 1.3rem; }
+.prose-article h4 { font-size: 1.1rem; }
+
+.prose-article a {
+    color: rgb(23 23 23);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.dark .prose-article a {
+    color: rgb(245 245 245);
+}
+
+.prose-article ul {
+    list-style: disc;
+    padding-left: 1.5em;
+}
+
+.prose-article ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+}
+
+.prose-article li + li {
+    margin-top: 0.4em;
+}
+
+.prose-article blockquote {
+    border-left: 3px solid rgb(212 212 212); /* neutral-300 */
+    padding-left: 1.25em;
+    font-style: italic;
+}
+
+.dark .prose-article blockquote {
+    border-left-color: rgb(64 64 64); /* neutral-700 */
+}
+
+.prose-article img {
+    border-radius: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.prose-article pre {
+    background: rgb(245 245 245); /* neutral-100 */
+    border-radius: 1rem;
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+.dark .prose-article pre {
+    background: rgb(23 23 23); /* neutral-900 */
+}
+
+.prose-article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.prose-article th,
+.prose-article td {
+    border: 1px solid rgb(229 229 229); /* neutral-200 */
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+}
+
+.dark .prose-article th,
+.dark .prose-article td {
+    border-color: rgb(38 38 38); /* neutral-800 */
+}
+
+.prose-article hr {
+    border-color: rgb(229 229 229);
+    margin: 2.5em 0;
+}
+
+.dark .prose-article hr {
+    border-color: rgb(38 38 38);
+}
+
+/* ============================================================
+   Sidebar admin - scrollbar tipis agar tidak menumpuk
+   ============================================================ */
+.admin-sidebar nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(82 82 82) transparent;
+}
+
+.admin-sidebar nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.admin-sidebar nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.admin-sidebar nav::-webkit-scrollbar-thumb {
+    background: rgb(64 64 64); /* neutral-700 */
+    border-radius: 9999px;
+}
+
+.admin-sidebar nav::-webkit-scrollbar-thumb:hover {
+    background: rgb(115 115 115); /* neutral-500 */
+}
+
+/* ============================================================
+   Mega menu (navbar desktop)
+   ============================================================ */
+.mega-item .nav-link {
+    border-radius: 9999px;
+    padding: 0.5rem 0.875rem;
+}
+
+.mega-item [data-mega-toggle][aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.mega-panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: none;
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgb(229 229 229); /* neutral-200 */
+    background: rgb(255 255 255 / 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 32px 64px -24px rgb(23 23 23 / 0.28);
+}
+
+.dark .mega-panel {
+    border-color: rgb(38 38 38); /* neutral-800 */
+    background: rgb(10 10 10 / 0.96);
+    box-shadow: 0 32px 64px -24px rgb(0 0 0 / 0.6);
+}
+
+.mega-item.open .mega-panel {
+    display: block;
+    animation: menu-drop 0.2s ease;
+}
+
+.mega-heading {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(163 163 163); /* neutral-400 */
+}
+
+.mega-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mega-link::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgb(212 212 212); /* neutral-300 */
+    transition: background 0.15s ease;
+    flex-shrink: 0;
+}
+
+.mega-link:hover {
+    background: rgb(245 245 245); /* neutral-100 */
+    color: rgb(23 23 23);
+}
+
+.dark .mega-link:hover {
+    background: rgb(23 23 23); /* neutral-900 */
+    color: white;
+}
+
+.mega-link:hover::before {
+    background: rgb(23 23 23);
+}
+
+.dark .mega-link:hover::before {
+    background: white;
+}
+
+/* Varian panel kecil rata kanan (menu Tentang) */
+.mega-panel.compact {
+    inset-inline: auto;
+    right: 0;
+    width: 18rem;
+}
+
+/* Menu mobile navbar - scrollbar tipis */
+.menu-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(212 212 212) transparent;
+}
+
+.dark .menu-scroll {
+    scrollbar-color: rgb(64 64 64) transparent;
+}
+
+.menu-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.menu-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.menu-scroll::-webkit-scrollbar-thumb {
+    background: rgb(212 212 212); /* neutral-300 */
+    border-radius: 9999px;
+}
+
+.dark .menu-scroll::-webkit-scrollbar-thumb {
+    background: rgb(64 64 64); /* neutral-700 */
+}
+
+/* ============================================================
+   Menu mobile - grup akordeon
+   ============================================================ */
+html {
+    interpolate-size: allow-keywords; /* animasi height:auto (progressive enhancement) */
+}
+
+.mobile-group {
+    border-bottom: 1px solid rgb(229 229 229); /* neutral-200 */
+}
+
+.dark .mobile-group {
+    border-color: rgb(38 38 38); /* neutral-800 */
+}
+
+.mobile-group:last-of-type {
+    border-bottom: 0;
+}
+
+.mobile-group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    cursor: pointer;
+    padding: 0.9rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(163 163 163); /* neutral-400 */
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+.mobile-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-group > summary svg {
+    transition: transform 0.25s ease;
+}
+
+.mobile-group[open] > summary {
+    color: rgb(23 23 23); /* neutral-900 */
+}
+
+.dark .mobile-group[open] > summary {
+    color: white;
+}
+
+.mobile-group[open] > summary svg {
+    transform: rotate(180deg);
+}
+
+.group-body {
+    padding: 0.125rem 0.25rem 1.25rem;
+}
+
+/* Animasi buka/tutup */
+.mobile-group::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.mobile-group[open]::details-content {
+    height: auto;
+}
+
+/* ============================================================
+   Skeleton gambar (galeri & blog)
+   ============================================================ */
+.media-frame {
+    position: relative;
+    overflow: hidden;
+    background: rgb(229 229 229); /* neutral-200 */
+}
+
+.dark .media-frame {
+    background: rgb(38 38 38); /* neutral-800 */
+}
+
+.img-skeleton {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 45%) 50%, transparent 75%),
+        rgb(212 212 212);
+    background-size: 220% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.dark .img-skeleton {
+    background:
+        linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 9%) 50%, transparent 75%),
+        rgb(64 64 64);
+    background-size: 220% 100%;
+}
+
+@keyframes skeleton-shimmer {
+    from { background-position: 170% 0; }
+    to   { background-position: -70% 0; }
+}
+
+.media-frame img {
+    opacity: 0;
+}
+
+.media-frame.is-loaded img {
+    opacity: 1;
+}
+
+.media-frame.is-error .img-skeleton {
+    display: none;
+}
+
+/* ============================================================
+   Loading screen & progress navigasi
+   ============================================================ */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: rgb(255 255 255);
+}
+
+.dark #preloader {
+    background: rgb(10 10 10); /* neutral-950 */
+}
+
+#preloader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s;
+}
+
+.preloader-mark {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em; /* kompensasi letter-spacing agar benar-benar tengah */
+    color: rgb(23 23 23);
+    animation: preloader-pulse 1.6s ease-in-out infinite;
+}
+
+.dark .preloader-mark {
+    color: white;
+}
+
+.preloader-bar {
+    width: 128px;
+    height: 2px;
+    margin: 18px auto 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgb(229 229 229);
+}
+
+.dark .preloader-bar {
+    background: rgb(38 38 38);
+}
+
+.preloader-bar span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: inherit;
+    background: rgb(23 23 23);
+    animation: preloader-slide 1.1s ease-in-out infinite;
+}
+
+.dark .preloader-bar span {
+    background: white;
+}
+
+@keyframes preloader-slide {
+    from { transform: translateX(-110%); }
+    to   { transform: translateX(330%); }
+}
+
+@keyframes preloader-pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-bar span,
+    .preloader-mark {
+        animation: none;
+    }
+
+    .preloader-bar span {
+        width: 100%;
+    }
+}
+
+/* Progress bar pindah halaman */
+#nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    width: 0;
+    height: 2px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #171717, #737373);
+    transition: width 0.4s ease, opacity 0.3s ease 0.4s;
+}
+
+.dark #nav-progress {
+    background: linear-gradient(90deg, #ffffff, #a3a3a3);
+}
+
+#nav-progress.is-active {
+    width: 85%;
+    opacity: 1;
+    transition: width 1.1s cubic-bezier(0.1, 0.6, 0.3, 1), opacity 0.15s ease;
+}

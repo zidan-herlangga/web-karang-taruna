@@ -1,0 +1,103 @@
+﻿@extends('layouts.admin')
+
+@section('page-title', 'Pengaturan Situs')
+
+@section('content')
+<div class="mb-6">
+  <h1 class="font-display text-2xl font-bold tracking-tight">Pengaturan Situs</h1>
+  <p class="mt-1 text-sm text-neutral-500">Teks dan kontak yang tampil di halaman publik.</p>
+</div>
+
+<form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" class="space-y-6">
+  @csrf
+  @method('PUT')
+
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <h2 class="font-display text-lg font-semibold">Identitas</h2>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <x-a.input name="site_name" label="Nama Situs" :value="$setting->site_name" required />
+      <x-a.input name="tagline" label="Tagline" :value="$setting->tagline" placeholder="Wadah Generasi Muda Desa Sukamaju" />
+      <x-a.input name="est_year" label="Tahun Berdiri" type="number" :value="$setting->est_year" hint="Dipakai di badge hero &amp; hitungan usia organisasi." />
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <h2 class="font-display text-lg font-semibold">Hero Beranda</h2>
+    <div class="mt-5 space-y-5">
+      <x-a.textarea name="hero_title" label="Judul Hero" rows="2" :value="$setting->hero_title" hint="Bungkus kata dengan *tanda bintang* untuk membuatnya miring elegan." />
+      <x-a.textarea name="hero_subtitle" label="Sub-judul Hero" rows="3" :value="$setting->hero_subtitle" />
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <h2 class="font-display text-lg font-semibold">Sekilas Tentang</h2>
+    <div class="mt-5 space-y-5">
+      <x-a.input name="about_title" label="Judul Bagian Tentang" :value="$setting->about_title" />
+      <x-a.textarea name="about_text" label="Paragraf Tentang" rows="4" :value="$setting->about_text" hint="Juga dipakai sebagai deskripsi singkat di footer." />
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <h2 class="font-display text-lg font-semibold">Kontak &amp; Sekretariat</h2>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <x-a.input name="address" label="Alamat" :value="$setting->address" />
+      </div>
+      <x-a.input name="email" label="Email" type="email" :value="$setting->email" />
+      <x-a.input name="phone" label="Telepon / WhatsApp" :value="$setting->phone" />
+      <div class="sm:col-span-2">
+        <x-a.input name="map_embed_url" label="URL Google Maps Embed" :value="$setting->map_embed_url" hint="Ambil dari Google Maps: Share â†’ Embed a map â†’ salin atribut src." />
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <h2 class="font-display text-lg font-semibold">Kop Surat &amp; Logo</h2>
+    <p class="mt-1 text-sm text-neutral-500">Dipakai di surat resmi. Jika kop unggah sendiri terisi, kop otomatis tidak digunakan.</p>
+    <div class="mt-5 grid gap-6 sm:grid-cols-2">
+      <x-a.select name="paper_size" label="Ukuran Kertas Surat" :options="['a4' => 'A4 (210 × 297 mm)', 'f4' => 'F4 / Folio (215 × 330 mm)', 'letter' => 'Letter (216 × 279 mm)']" :selected="$setting->paper_size ?? 'a4'" hint="Sesuaikan dengan kertas yang dipakai saat mencetak. F4 paling umum untuk surat dinas." />
+      <div>
+        <p class="mb-1.5 block text-sm font-medium">Gambar Kop Surat</p>
+        @if ($setting->letterhead)
+          <img src="{{ asset('storage/' . $setting->letterhead) }}" alt="Kop saat ini" class="mb-3 w-full rounded-xl border border-neutral-200 object-contain" />
+          <label class="mb-3 flex items-center gap-2 text-xs text-neutral-500">
+            <input type="checkbox" name="remove_letterhead" value="1" class="accent-neutral-900" /> Hapus dan kembali ke kop otomatis
+          </label>
+        @endif
+        <input type="file" name="letterhead_file" accept="image/*"
+               class="w-full rounded-xl border border-neutral-300 bg-white px-4 py-2.5 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-neutral-900 file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white" />
+        <p class="mt-1 text-xs text-neutral-400">PNG/JPG/WebP lebar Â±1654px (A4 @ 144dpi), maks 6 MB. Disarankan sudah memuat garis kop.</p>
+        @error('letterhead_file')<p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>@enderror
+      </div>
+      <div>
+        <p class="mb-1.5 block text-sm font-medium">Logo (opsional)</p>
+        @if ($setting->logo)
+          <img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo saat ini" class="mb-3 h-20 w-20 rounded-xl border border-neutral-200 object-contain" />
+          <label class="mb-3 flex items-center gap-2 text-xs text-neutral-500">
+            <input type="checkbox" name="remove_logo" value="1" class="accent-neutral-900" /> Hapus logo
+          </label>
+        @endif
+        <input type="file" name="logo_file" accept="image/*"
+               class="w-full rounded-xl border border-neutral-300 bg-white px-4 py-2.5 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-neutral-900 file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white" />
+        <p class="mt-1 text-xs text-neutral-400">Persegi, maks 2 MB. Dipakai di kop otomatis bila kop unggahan kosong.</p>
+        @error('logo_file')<p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>@enderror
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <h2 class="font-display text-lg font-semibold">Media Sosial</h2>
+    <div class="mt-5 grid gap-5 sm:grid-cols-3">
+      <x-a.input name="instagram" label="Instagram" :value="$setting->instagram" placeholder="https://instagram.com/â€¦" />
+      <x-a.input name="tiktok" label="TikTok" :value="$setting->tiktok" placeholder="https://tiktok.com/@â€¦" />
+      <x-a.input name="youtube" label="YouTube" :value="$setting->youtube" placeholder="https://youtube.com/@â€¦" />
+    </div>
+  </div>
+
+  <div class="flex justify-end gap-3">
+    <button type="submit" class="rounded-full bg-neutral-900 px-7 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700">
+      Simpan Pengaturan
+    </button>
+  </div>
+</form>
+@endsection
