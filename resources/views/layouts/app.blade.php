@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="{{ asset("Picture1.png") }}" />
+  <link rel="icon" href="{{ $site->favicon ? asset('storage/' . $site->favicon) : asset('Picture1.png') }}" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   @include('partials.seo')
   <script>
@@ -89,7 +89,7 @@
 </head>
 <body class="bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
   @php 
-    $siteName = $settings->site_name ?? 'Unit Kerja Karang Taruna 01';
+    $siteName = $site->site_name ?? 'Unit Kerja Karang Taruna 01';
     $parts = explode(' ', $siteName);
     $lastWord = array_pop($parts);
     $mainTitle = implode(' ', $parts);

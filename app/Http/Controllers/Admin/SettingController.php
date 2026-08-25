@@ -38,6 +38,8 @@ class SettingController extends Controller
             'letterhead_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
             'remove_logo' => ['nullable', 'boolean'],
             'remove_letterhead' => ['nullable', 'boolean'],
+            'favicon_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,ico', 'max:1024'],
+            'remove_favicon' => ['nullable', 'boolean'],
             'paper_size' => ['nullable', 'in:'.implode(',', array_keys(Setting::PAPER_SIZES))],
             'letter_font' => ['nullable', 'in:times,arial'],
             'margin_top' => ['required', 'numeric', 'between:0.5,5'],
@@ -59,6 +61,16 @@ class SettingController extends Controller
 
             unset($data[$field === 'logo' ? 'logo_file' : 'letterhead_file'], $data[$removeKey]);
         }
+
+        if (! empty($data['remove_favicon'])) {
+            $this->deleteImage($setting->favicon);
+            $data['favicon'] = null;
+        } elseif ($file = ($data['favicon_file'] ?? null)) {
+            $this->deleteImage($setting->favicon);
+            $data['favicon'] = $file->store('site', 'public');
+        }
+
+        unset($data['favicon_file'], $data['remove_favicon']);
 
         $setting->update($data);
 

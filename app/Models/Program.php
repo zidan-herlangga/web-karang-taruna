@@ -20,8 +20,12 @@ class Program extends Model
         return $query->where('is_featured', true);
     }
 
-    public function getImageUrlAttribute(): string
+    public function getImageUrlAttribute(): ?string
     {
+        if (! $this->image) {
+            return null;
+        }
+
         return str_starts_with($this->image, 'http')
             ? $this->image
             : asset('storage/' . $this->image);

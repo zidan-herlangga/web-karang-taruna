@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Admin - {{ $site->site_name }}</title>
-  <link rel="icon" href="{{ asset("favicon.png") }}" />
+  <link rel="icon" href="{{ $site->favicon ? asset('storage/' . $site->favicon) : asset('favicon.png') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  @vite(['resources/css/app.css', 'resources/js/app.js'])\
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-neutral-100 font-sans text-neutral-900 antialiased">
 <div class="flex">
   <!-- Sidebar -->
   <aside id="admin-sidebar" class="admin-sidebar fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-neutral-900 text-neutral-300 transition-transform duration-200 lg:translate-x-0">
     <div class="flex h-16 items-center gap-2.5 border-b border-white/10 px-5">
-      <span class="font-display text-base font-bold tracking-tight text-white">Admin<span class="text-neutral-500">Panel</span> UKKT 01</span>
+      <span class="font-display text-base font-bold tracking-tight text-white">Admin<span class="text-neutral-500">Panel</span> {{ $site->site_name }}</span>
     </div>
 
     <nav class="flex-1 space-y-6 overflow-y-auto px-4 py-6 text-sm">

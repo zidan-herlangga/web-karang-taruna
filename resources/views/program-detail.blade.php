@@ -48,8 +48,10 @@
 </section>
 
 <section class="mx-auto max-w-6xl px-4 sm:px-6">
-  <img src="{{ $program->image_url }}" alt="{{ $program->title }}"
-       class="reveal aspect-video w-full rounded-[2rem] border border-neutral-200 object-cover grayscale transition duration-700 hover:grayscale-0 dark:border-neutral-800" />
+  @if ($program->image)
+    <img src="{{ $program->image_url }}" alt="{{ $program->title }}"
+         class="reveal aspect-video w-full rounded-[2rem] border border-neutral-200 object-cover grayscale transition duration-700 hover:grayscale-0 dark:border-neutral-800" />
+  @endif
 </section>
 
 <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">

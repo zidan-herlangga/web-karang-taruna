@@ -31,7 +31,7 @@
         @endforeach
       </div>
       <p class="reveal text-xs text-neutral-500 dark:text-neutral-400" data-delay="100">
-        Menampilkan <span id="gallery-count" data-count class="font-semibold text-neutral-900 dark:text-white">{{ $galleries->count() }}</span> momen
+        Menampilkan <span id="gallery-count" data-count class="font-semibold text-neutral-900 dark:text-white">{{ $galleries->total() }}</span> momen
       </p>
     </div>
 
@@ -65,6 +65,12 @@
           Belum ada foto di galeri.
         </p>
       @endforelse
+
+      @if ($galleries->hasPages())
+        <div class="col-span-full mt-8">
+          {{ $galleries->links() }}
+        </div>
+      @endif
 
       <div data-empty-state class="col-span-full hidden rounded-3xl border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">
         <p class="text-sm text-neutral-500 dark:text-neutral-400">

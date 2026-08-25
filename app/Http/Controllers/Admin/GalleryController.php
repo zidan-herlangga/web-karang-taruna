@@ -56,13 +56,17 @@ class GalleryController extends Controller
     {
         $data = $this->validated($request, false);
 
-        if ($newImage = $this->resolveImage($request)) {
+        if (! empty($data['remove_image'])) {
+            $this->deleteImage($gallery->image);
+            $data['image'] = null;
+        } elseif ($newImage = $this->resolveImage($request)) {
             $this->deleteImage($gallery->image);
             $data['image'] = $newImage;
         } else {
             unset($data['image']);
         }
 
+        unset($data['remove_image']);
         $gallery->update($data);
 
         return redirect()->route('admin.galeri.index')->with('success', 'Foto galeri berhasil diperbarui.');
@@ -82,8 +86,9 @@ class GalleryController extends Controller
             'category_id' => ['required', 'exists:categories,id'],
             'title' => ['required', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'image_file' => [$creating ? 'nullable' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
+            'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
             'image_url' => ['nullable', 'url', 'max:1000'],
+            'remove_image' => ['nullable', 'boolean'],
         ];
 
         $data = $request->validate($rules);

@@ -55,11 +55,17 @@ class ProgramController extends Controller
     {
         $data = $this->validated($request, $program->id);
 
-        if ($request->hasFile('image')) {
+        if (! empty($data['remove_image'])) {
             $this->deleteImage($program->image);
-            $data['image'] = $this->storeImage($request);
+            $data['image'] = null;
+        } elseif ($newImage = $this->resolveImage($request)) {
+            $this->deleteImage($program->image);
+            $data['image'] = $newImage;
+        } else {
+            unset($data['image']);
         }
 
+        unset($data['remove_image']);
         $program->update($data);
 
         return redirect()->route('admin.program.index')->with('success', 'Program berhasil diperbarui.');
@@ -85,6 +91,7 @@ class ProgramController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
             'image_url' => ['nullable', 'url', 'max:1000'],
+            'remove_image' => ['nullable', 'boolean'],
         ]);
 
         $data['is_featured'] = $request->boolean('is_featured');
@@ -93,7 +100,7 @@ class ProgramController extends Controller
         return $data;
     }
 
-    private function storeImage(Request $request): ?string
+    private function resolveImage(Request $request): ?string
     {
         if ($request->hasFile('image_file')) {
             return $request->file('image_file')->store('programs', 'public');

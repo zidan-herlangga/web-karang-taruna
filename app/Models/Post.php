@@ -37,9 +37,13 @@ class Post extends Model
             ->where('published_at', '<=', now());
     }
 
-    public function getImageUrlAttribute(): string
+    public function getImageUrlAttribute(): ?string
     {
-        return str_starts_with((string) $this->image, 'http')
+        if (! $this->image) {
+            return null;
+        }
+
+        return str_starts_with($this->image, 'http')
             ? $this->image
             : asset('storage/' . $this->image);
     }

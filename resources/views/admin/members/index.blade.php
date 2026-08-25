@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="flex flex-wrap items-end justify-between gap-4">
-  <x-a.search placeholder="Cari nama / jabatan�" class="order-last w-full sm:order-none sm:w-auto" />
+  <x-a.search placeholder="Cari nama / jabatan…" class="order-last w-full sm:order-none sm:w-auto" />
 
   <div>
     <h1 class="font-display text-2xl font-bold tracking-tight">Pengurus</h1>
@@ -17,33 +17,42 @@
   <table class="w-full text-left text-sm">
     <thead class="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-400">
       <tr>
-        <th class="px-5 py-3.5 font-semibold">Nama</th>
-        <th class="px-5 py-3.5 font-semibold">Jabatan</th>
-        <th class="px-5 py-3.5 font-semibold">Pembina/Ketua?</th>
-        <th class="px-5 py-3.5 font-semibold">Urutan</th>
-        <th class="px-5 py-3.5 text-right font-semibold">Aksi</th>
+        <th class="px-4 py-2.5 font-semibold">Foto</th>
+        <th class="px-4 py-2.5 font-semibold">Nama / Jabatan</th>
+        <th class="px-4 py-2.5 font-semibold">Ketua?</th>
+        <th class="px-4 py-2.5 font-semibold">Urutan</th>
+        <th class="px-4 py-2.5 text-right font-semibold">Aksi</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-neutral-100">
       @forelse ($members as $member)
         <tr class="transition hover:bg-neutral-50">
-          <td class="px-5 py-3.5 font-medium">{{ $member->name }}</td>
-          <td class="px-5 py-3.5">{{ $member->role }}</td>
-          <td class="px-5 py-3.5">{{ $member->is_leader ? 'Ya' : '—' }}</td>
-          <td class="px-5 py-3.5 tabular">{{ $member->sort_order }}</td>
-          <td class="px-5 py-3.5">
-            <div class="flex items-center justify-end gap-3">
-              <a href="{{ route('admin.pengurus.edit', $member) }}" class="font-medium underline-offset-4 hover:underline">Edit</a>
+          <td class="px-4 py-2.5">
+            @if ($member->image)
+              <img src="{{ $member->image_url }}" alt="" class="h-8 w-8 rounded-full object-cover" />
+            @else
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold">{{ $member->initials }}</span>
+            @endif
+          </td>
+          <td class="px-4 py-2.5">
+            <span class="font-medium">{{ $member->name }}</span>
+            <span class="block text-xs text-neutral-400">{{ $member->role }}</span>
+          </td>
+          <td class="px-4 py-2.5 text-xs">{{ $member->is_leader ? 'Ya' : '—' }}</td>
+          <td class="px-4 py-2.5 text-xs tabular">{{ $member->sort_order }}</td>
+          <td class="px-4 py-2.5">
+            <div class="flex items-center justify-end gap-2 text-xs">
+              <a href="{{ route('admin.pengurus.edit', $member) }}" class="underline-offset-4 hover:underline">Edit</a>
               <form action="{{ route('admin.pengurus.destroy', $member) }}" method="POST" onsubmit="return confirm('Hapus pengurus ini?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="font-medium text-red-600 hover:underline">Hapus</button>
+                <button type="submit" class="text-red-600 hover:underline">Hapus</button>
               </form>
             </div>
           </td>
         </tr>
       @empty
-        <tr><td colspan="5" class="px-5 py-10 text-center text-neutral-400">Belum ada data.</td></tr>
+        <tr><td colspan="5" class="px-4 py-8 text-center text-neutral-400">Belum ada data.</td></tr>
       @endforelse
     </tbody>
   </table>

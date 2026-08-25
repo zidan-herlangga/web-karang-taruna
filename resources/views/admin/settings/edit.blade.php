@@ -18,6 +18,19 @@
       <x-a.input name="site_name" label="Nama Situs" :value="$setting->site_name" required />
       <x-a.input name="tagline" label="Tagline" :value="$setting->tagline" placeholder="Wadah Generasi Muda Desa Sukamaju" />
       <x-a.input name="est_year" label="Tahun Berdiri" type="number" :value="$setting->est_year" hint="Dipakai di badge hero &amp; hitungan usia organisasi." />
+      <div>
+        <p class="mb-1.5 block text-sm font-medium">Favicon (ikon tab browser)</p>
+        @if ($setting->favicon)
+          <img src="{{ asset('storage/' . $setting->favicon) }}" alt="Favicon saat ini" class="mb-2 h-6 w-6 rounded border border-neutral-200 object-contain" />
+          <label class="mb-3 flex items-center gap-2 text-xs text-neutral-500">
+            <input type="checkbox" name="remove_favicon" value="1" class="accent-neutral-900" /> Hapus favicon
+          </label>
+        @endif
+        <input type="file" name="favicon_file" accept="image/*"
+               class="w-full rounded-xl border border-neutral-300 bg-white px-4 py-2.5 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-neutral-900 file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white" />
+        <p class="mt-1 text-xs text-neutral-400">PNG/WebP, minimal 32×32 px, maks 1 MB. Kosongkan untuk pakai default.</p>
+        @error('favicon_file')<p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>@enderror
+      </div>
     </div>
   </div>
 

@@ -18,7 +18,8 @@ class GaleriController extends Controller
                 ->with('category')
                 ->when($selected, fn ($query) => $query->whereHas('category', fn ($q) => $q->where('slug', $selected)))
                 ->orderBy('sort_order')
-                ->get(),
+                ->paginate(12)
+                ->withQueryString(),
             'categories' => Category::query()
                 ->whereIn('id', Gallery::query()->select('category_id'))
                 ->orderBy('sort_order')

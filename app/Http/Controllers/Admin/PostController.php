@@ -62,10 +62,15 @@ class PostController extends Controller
         $data = $this->validated($request, $post->id);
         $data['content'] = HtmlSanitizer::clean($data['content']);
 
-        if ($request->hasFile('image_file')) {
+        if (! empty($data['remove_image'])) {
+            $this->deleteImage($post->image);
+            $data['image'] = null;
+        } elseif ($request->hasFile('image_file')) {
             $this->deleteImage($post->image);
             $data['image'] = $this->storeImage($request);
         }
+
+        unset($data['remove_image']);
 
         if (array_key_exists('published_at', $data)) {
             $data['published_at'] = $this->resolvePublishedAt($data, $post);
@@ -98,6 +103,7 @@ class PostController extends Controller
             'published_at' => ['nullable', 'date'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
             'image_url' => ['nullable', 'url', 'max:1000'],
+            'remove_image' => ['nullable', 'boolean'],
         ]);
 
         $data['category_id'] = $data['category_id'] ?? null;

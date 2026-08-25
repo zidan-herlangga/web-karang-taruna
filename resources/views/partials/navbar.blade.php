@@ -2,7 +2,7 @@
     $megaProgramCategories = $navCategories;
     $isActiveClass = fn (string $prefix) => request()->routeIs($prefix) ? 'nav-active' : '';
 
-    $siteName = $settings->site_name ?? 'Unit Kerja Karang Taruna 01';
+    $siteName = $site->site_name ?? 'Unit Kerja Karang Taruna 01';
     $parts = explode(' ', $siteName);
     $lastWord = array_pop($parts);
     $mainTitle = implode(' ', $parts);

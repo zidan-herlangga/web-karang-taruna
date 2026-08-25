@@ -29,7 +29,10 @@ class MemberController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        Member::create($this->validated($request));
+        $data = $this->validated($request);
+        $data['image'] = $this->resolveImage($request);
+
+        Member::create($data);
 
         return redirect()->route('admin.pengurus.index')->with('success', 'Pengurus berhasil ditambahkan.');
     }
@@ -41,13 +44,27 @@ class MemberController extends Controller
 
     public function update(Request $request, Member $member): RedirectResponse
     {
-        $member->update($this->validated($request));
+        $data = $this->validated($request);
+
+        if (! empty($data['remove_image'])) {
+            $this->deleteImage($member->image);
+            $data['image'] = null;
+        } elseif ($newImage = $this->resolveImage($request)) {
+            $this->deleteImage($member->image);
+            $data['image'] = $newImage;
+        } else {
+            unset($data['image']);
+        }
+
+        unset($data['remove_image']);
+        $member->update($data);
 
         return redirect()->route('admin.pengurus.index')->with('success', 'Pengurus berhasil diperbarui.');
     }
 
     public function destroy(Member $member): RedirectResponse
     {
+        $this->deleteImage($member->image);
         $member->delete();
 
         return back()->with('success', 'Pengurus berhasil dihapus.');
@@ -55,11 +72,35 @@ class MemberController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
             'role' => ['required', 'string', 'max:255'],
             'is_leader' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-        ]);
+            'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
+            'image_url' => ['nullable', 'url', 'max:1000'],
+            'remove_image' => ['nullable', 'boolean'],
+        ];
+
+        $data = $request->validate($rules);
+        unset($data['image_file'], $data['image_url']);
+
+        return $data;
+    }
+
+    private function resolveImage(Request $request): ?string
+    {
+        if ($request->hasFile('image_file')) {
+            return $request->file('image_file')->store('members', 'public');
+        }
+
+        return $request->validated('image_url') ?: null;
+    }
+
+    private function deleteImage(?string $path): void
+    {
+        if ($path && ! str_starts_with($path, 'http') && \Storage::disk('public')->exists($path)) {
+            \Storage::disk('public')->delete($path);
+        }
     }
 }

@@ -298,8 +298,8 @@ class DatabaseSeeder extends Seeder
         if (Testimonial::query()->count() === 0) {
             Testimonial::query()->create([
                 'quote'  => 'Karang taruna itu wadah belajar paling nyata — memimpin, bekerja sama, dan mengabdi untuk lingkungan sendiri.',
-                'author' => 'Raka Pratama',
-                'role'   => 'Demisioner Ketua UKKT 001',
+                'author' => 'Zidan Herlangga',
+                'role'   => 'Sekretaris UKKT 001',
             ]);
         }
     }

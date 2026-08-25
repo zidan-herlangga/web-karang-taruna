@@ -14,8 +14,12 @@ class Gallery extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function getImageUrlAttribute(): string
+    public function getImageUrlAttribute(): ?string
     {
+        if (! $this->image) {
+            return null;
+        }
+
         return str_starts_with($this->image, 'http')
             ? $this->image
             : asset('storage/' . $this->image);

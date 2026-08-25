@@ -19,4 +19,15 @@ class Member extends Model
 
         return mb_strtoupper($letters ?: mb_substr($this->name, 0, 2));
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        if (! $this->image) {
+            return null;
+        }
+
+        return str_starts_with($this->image, 'http')
+            ? $this->image
+            : asset('storage/' . $this->image);
+    }
 }

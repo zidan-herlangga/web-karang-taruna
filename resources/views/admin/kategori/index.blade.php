@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="flex flex-wrap items-end justify-between gap-4">
-  <x-a.search placeholder="Cari nama / slug kategori�" class="order-last w-full sm:order-none sm:w-auto" />
+  <x-a.search placeholder="Cari nama / slug kategori…" class="order-last w-full sm:order-none sm:w-auto" />
 
   <div>
     <h1 class="font-display text-2xl font-bold tracking-tight">Kategori</h1>

@@ -138,7 +138,11 @@
     <div class="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4">
       @foreach ($members as $index => $member)
         <div class="reveal group rounded-3xl border border-neutral-200 p-7 text-center transition duration-300 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" @if ($index % 4 !== 0) data-delay="{{ ($index % 4) * 100 }}" @endif>
-          <span class="mx-auto grid size-16 place-items-center rounded-full font-display text-lg font-bold transition {{ $member->is_leader ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900' : 'bg-neutral-100 group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900' }}">{{ $member->initials }}</span>
+          @if ($member->image)
+            <img src="{{ $member->image_url }}" alt="{{ $member->name }}" class="mx-auto size-16 rounded-full object-cover" />
+          @else
+            <span class="mx-auto grid size-16 place-items-center rounded-full font-display text-lg font-bold transition {{ $member->is_leader ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900' : 'bg-neutral-100 group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900' }}">{{ $member->initials }}</span>
+          @endif
           <h4 class="mt-4 font-display text-base font-semibold">{{ $member->name }}</h4>
           <p class="mt-1 text-xs uppercase tracking-wider text-neutral-400">{{ $member->role }}</p>
         </div>

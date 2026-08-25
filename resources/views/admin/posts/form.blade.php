@@ -32,6 +32,9 @@
       <div>
         <p class="mb-2 text-sm font-medium">Foto Saat Ini</p>
         <img src="{{ $post->image_url }}" alt="" class="h-32 w-56 rounded-xl object-cover" />
+        <label class="mt-2 flex items-center gap-2 text-sm">
+          <input type="checkbox" name="remove_image" value="1" class="accent-neutral-900" /> Hapus foto
+        </label>
       </div>
     @endif
 
