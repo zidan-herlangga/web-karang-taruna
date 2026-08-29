@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\KasTransaction;
+use App\Models\Loan;
 use App\Models\Member;
 use App\Models\MemberApplication;
 use App\Models\Message;
@@ -38,6 +39,14 @@ class DashboardController extends Controller
                 'kasMasuk' => KasTransaction::masuk()->sum('amount'),
                 'kasKeluar' => KasTransaction::keluar()->sum('amount'),
                 'recentKas' => KasTransaction::query()->orderByDesc('transaction_date')->orderByDesc('id')->limit(5)->get(),
+            ];
+        }
+
+        if ($user->can('akses-peminjaman')) {
+            $data += [
+                'loanActive' => Loan::dipinjam()->count(),
+                'loanOverdue' => Loan::terlambat()->count(),
+                'recentLoans' => Loan::query()->orderByDesc('loan_date')->orderByDesc('id')->limit(5)->get(),
             ];
         }
 

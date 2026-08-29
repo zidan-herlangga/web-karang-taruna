@@ -16,40 +16,41 @@
     $heroTitle = preg_replace('/\*(.+?)\*/', '<em class="font-accent font-normal italic">$1</em>', e($setting->hero_title));
 @endphp
 
-<section class="relative overflow-hidden pb-20 pt-32 sm:pt-40">
+{{-- Hero Section --}}
+<section class="relative overflow-hidden pb-24 pt-36 sm:pb-32 sm:pt-44">
   <div class="bg-grid mask-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10">
+  <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
     <div>
-      <p class="reveal inline-flex items-center gap-2 rounded-full border border-neutral-200 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+      <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-neutral-200 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
         <span class="size-1.5 animate-pulse rounded-full bg-neutral-900 dark:bg-white"></span>
         Organisasi Kepemudaan — Sejak {{ $setting->est_year }}
       </p>
 
-      <h1 class="reveal mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]" data-delay="100">
+      <h1 class="reveal mt-7 font-display text-[2.75rem] font-bold leading-[1.05] tracking-[-0.02em] sm:text-6xl lg:text-[4.5rem]" data-delay="100">
         {!! $heroTitle !!}
       </h1>
 
-      <p class="reveal mt-6 max-w-lg text-base leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
+      <p class="reveal mt-7 max-w-lg text-base leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
         {{ $setting->hero_subtitle }}
       </p>
 
-      <div class="reveal mt-8 flex flex-wrap items-center gap-3" data-delay="300">
-        <a href="{{ route('gabung') }}#form-gabung" class="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200">
+      <div class="reveal mt-10 flex flex-wrap items-center gap-4" data-delay="300">
+        <a href="{{ route('gabung') }}#form-gabung" class="inline-flex items-center gap-2.5 rounded-full bg-neutral-900 px-8 py-4 text-sm font-semibold text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200">
           Gabung Sekarang
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
         </a>
-        <a href="{{ route('program') }}" class="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-7 py-3.5 text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-700 dark:hover:border-white">
+        <a href="{{ route('program') }}" class="inline-flex items-center gap-2.5 rounded-full border border-neutral-300 px-8 py-4 text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-700 dark:hover:border-white">
           Jelajahi Program
         </a>
       </div>
 
-      <div class="reveal mt-10 flex items-center gap-4" data-delay="400">
-        <div class="flex -space-x-2.5">
-          <span class="grid size-9 place-items-center rounded-full border-2 border-white bg-neutral-200 text-[11px] font-bold text-neutral-700 dark:border-neutral-950 dark:bg-neutral-800 dark:text-neutral-200">RP</span>
-          <span class="grid size-9 place-items-center rounded-full border-2 border-white bg-neutral-300 text-[11px] font-bold text-neutral-700 dark:border-neutral-950 dark:bg-neutral-700 dark:text-neutral-200">DR</span>
-          <span class="grid size-9 place-items-center rounded-full border-2 border-white bg-neutral-400 text-[11px] font-bold text-white dark:border-neutral-950 dark:bg-neutral-600 dark:text-white">FN</span>
-          <span class="grid size-9 place-items-center rounded-full border-2 border-white bg-neutral-900 text-[11px] font-bold text-white dark:border-neutral-950 dark:bg-white dark:text-neutral-900">+116</span>
+      <div class="reveal mt-12 flex items-center gap-5" data-delay="400">
+        <div class="flex -space-x-3">
+          <span class="grid size-10 place-items-center rounded-full border-2 border-white bg-neutral-200 text-[11px] font-bold text-neutral-700 dark:border-neutral-950 dark:bg-neutral-800 dark:text-neutral-200">RP</span>
+          <span class="grid size-10 place-items-center rounded-full border-2 border-white bg-neutral-300 text-[11px] font-bold text-neutral-700 dark:border-neutral-950 dark:bg-neutral-700 dark:text-neutral-200">DR</span>
+          <span class="grid size-10 place-items-center rounded-full border-2 border-white bg-neutral-400 text-[11px] font-bold text-white dark:border-neutral-950 dark:bg-neutral-600 dark:text-white">FN</span>
+          <span class="grid size-10 place-items-center rounded-full border-2 border-white bg-neutral-900 text-[11px] font-bold text-white dark:border-neutral-950 dark:bg-white dark:text-neutral-900">+116</span>
         </div>
         <p class="text-sm leading-snug text-neutral-500 dark:text-neutral-400">
           Dipercaya <span class="font-semibold text-neutral-900 dark:text-white">{{ ($stats->firstWhere('label', 'Anggota Aktif')->target ?? 120) . '+' }} anggota aktif</span><br class="hidden sm:block" /> dari 8 dusun di Desa Sukamaju
@@ -63,18 +64,19 @@
              alt="Anggota karang taruna melompat gembira bersama-sama"
              class="aspect-[4/5] w-full object-cover" />
       </div>
-      <div class="absolute -bottom-8 -left-6 hidden w-44 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block lg:-left-10 dark:border-neutral-950">
+      <div class="absolute -bottom-10 -left-6 hidden w-48 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block lg:-left-12 dark:border-neutral-950">
         <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=600&auto=format&fit=crop"
              alt="Pentas seni musik malam budaya" class="aspect-square w-full object-cover grayscale" loading="lazy" />
       </div>
-      <div class="absolute -right-3 top-8 rotate-3 rounded-2xl border border-neutral-200 bg-white/90 px-5 py-4 shadow-lg backdrop-blur lg:-right-6 dark:border-neutral-800 dark:bg-neutral-900/90">
-        <p class="font-display text-2xl font-bold tabular">{{ date('Y') - $setting->est_year }}</p>
-        <p class="mt-1 text-xs leading-snug text-neutral-500 dark:text-neutral-400">tahun mengabdi<br />untuk kampung</p>
+      <div class="absolute -right-4 top-8 rotate-3 rounded-2xl border border-neutral-200 bg-white/90 px-6 py-5 shadow-lg backdrop-blur lg:-right-8 dark:border-neutral-800 dark:bg-neutral-900/90">
+        <p class="font-display text-3xl font-bold tabular">{{ date('Y') - $setting->est_year }}</p>
+        <p class="mt-1.5 text-xs leading-snug text-neutral-500 dark:text-neutral-400">tahun mengabdi<br />untuk kampung</p>
       </div>
     </div>
   </div>
 </section>
 
+{{-- Marquee --}}
 <section class="marquee overflow-hidden border-y border-neutral-200 py-5 dark:border-neutral-800" aria-hidden="true">
   <div class="marquee-track">
     @foreach ([0, 1] as $dup)
@@ -87,17 +89,17 @@
   </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-  <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+{{-- About Section --}}
+<section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+  <div class="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
     <div class="reveal relative">
       <div class="overflow-hidden rounded-[2rem] border border-neutral-200 dark:border-neutral-800">
         <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1100&auto=format&fit=crop"
              alt="Tangan-tangan pemuda menumpuk menandakan solidaritas"
              class="aspect-[4/3] w-full object-cover grayscale transition duration-500 hover:grayscale-0" loading="lazy" />
       </div>
-      <div class="absolute -bottom-6 right-6 rounded-2xl bg-neutral-900 px-6 py-4 text-white shadow-xl dark:bg-white dark:text-neutral-900">
-        <p class="font-display text-lg font-bold">Est. {{ $setting->est_year }}</p>
-        {{-- <p class="text-xs opacity-70">Sukamaju, Cibinong</p> --}}
+      <div class="absolute -bottom-7 right-6 rounded-2xl bg-neutral-900 px-7 py-5 text-white shadow-xl dark:bg-white dark:text-neutral-900">
+        <p class="font-display text-xl font-bold">Est. {{ $setting->est_year }}</p>
       </div>
     </div>
 
@@ -105,33 +107,33 @@
       <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
         <span class="h-px w-8 bg-current"></span>(01) — Tentang Kami
       </p>
-      <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl" data-delay="100">
+      <h2 class="reveal mt-5 font-display text-3xl font-bold tracking-[-0.015em] sm:text-4xl lg:text-[2.75rem]" data-delay="100">
         {{ $setting->about_title }}
       </h2>
-      <p class="reveal mt-5 leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
+      <p class="reveal mt-6 leading-relaxed text-neutral-500 dark:text-neutral-400" data-delay="200">
         {{ $setting->about_text }}
       </p>
-      <ul class="reveal mt-7 space-y-3.5" data-delay="300">
-        <li class="flex items-start gap-3 text-sm">
+      <ul class="reveal mt-8 space-y-4" data-delay="300">
+        <li class="flex items-start gap-3.5 text-sm">
           <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
           </span>
           Terbuka untuk pemuda usia 14–35 tahun dari semua dusun
         </li>
-        <li class="flex items-start gap-3 text-sm">
+        <li class="flex items-start gap-3.5 text-sm">
           <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
           </span>
           6 divisi kerja aktif dengan program rutin setiap bulan
         </li>
-        <li class="flex items-start gap-3 text-sm">
+        <li class="flex items-start gap-3.5 text-sm">
           <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
           </span>
           Juara II Karang Taruna Teladan Tingkat Provinsi 2023
         </li>
       </ul>
-      <a href="{{ route('tentang') }}" class="reveal mt-9 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" data-delay="400">
+      <a href="{{ route('tentang') }}" class="reveal mt-10 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" data-delay="400">
         Kenali kami lebih dekat
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5 19.5 4.5m0 0H8.25m11.25 0v11.25"/></svg>
       </a>
@@ -139,74 +141,77 @@
   </div>
 </section>
 
+{{-- Stats Section --}}
 <section class="border-y border-neutral-200 dark:border-neutral-800">
-  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-4 py-16 text-center sm:px-6 lg:grid-cols-4">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-14 px-4 py-20 text-center sm:px-6 lg:grid-cols-4">
     @foreach ($stats as $index => $stat)
       <div class="reveal" @if ($index % 4 !== 0) data-delay="{{ ($index % 4) * 100 }}" @endif>
-        <p class="font-display text-4xl font-bold tracking-tight sm:text-5xl"><span class="tabular" data-counter data-target="{{ $stat->target }}">0</span>@if ($stat->suffix)<span class="text-neutral-400">{{ $stat->suffix }}</span>@endif</p>
-        <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">{{ $stat->label }}</p>
+        <p class="font-display text-4xl font-bold tracking-[-0.02em] sm:text-5xl lg:text-6xl"><span class="tabular" data-counter data-target="{{ $stat->target }}">0</span>@if ($stat->suffix)<span class="text-neutral-400">{{ $stat->suffix }}</span>@endif</p>
+        <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">{{ $stat->label }}</p>
       </div>
     @endforeach
   </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+{{-- Programs Section --}}
+<section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
   <div class="flex flex-wrap items-end justify-between gap-6">
     <div>
       <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
         <span class="h-px w-8 bg-current"></span>(02) — Program Unggulan
       </p>
-      <h2 class="reveal mt-4 max-w-xl font-display text-3xl font-bold tracking-tight sm:text-4xl" data-delay="100">
+      <h2 class="reveal mt-5 max-w-xl font-display text-3xl font-bold tracking-[-0.015em] sm:text-4xl lg:text-[2.75rem]" data-delay="100">
         Enam gerakan, satu tujuan: kampung yang lebih hidup.
       </h2>
     </div>
-    <a href="{{ route('program') }}" class="reveal inline-flex items-center gap-2 rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-700 dark:hover:border-white" data-delay="200">
+    <a href="{{ route('program') }}" class="reveal inline-flex items-center gap-2.5 rounded-full border border-neutral-300 px-7 py-3.5 text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-700 dark:hover:border-white" data-delay="200">
       Lihat Semua Program
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5 19.5 4.5m0 0H8.25m11.25 0v11.25"/></svg>
     </a>
   </div>
 
-  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     @foreach ($programs as $index => $program)
-      <article id="program-{{ $program->slug }}" class="reveal group relative flex flex-col rounded-3xl border border-neutral-200 p-7 transition duration-300 hover:-translate-y-1.5 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" @if (($index % 3) !== 0) data-delay="{{ ($index % 3) * 100 }}" @endif>
-        <div class="mb-6 grid size-12 place-items-center rounded-2xl bg-neutral-100 transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-6">{!! $programIcons[$program->category?->slug] ?? $defaultIcon !!}</svg>
+      <article id="program-{{ $program->slug }}" class="reveal group relative flex flex-col rounded-[1.75rem] border border-neutral-200 p-8 transition duration-300 hover:-translate-y-2 hover:border-neutral-900 dark:border-neutral-800 dark:hover:border-neutral-500" @if (($index % 3) !== 0) data-delay="{{ ($index % 3) * 100 }}" @endif>
+        <div class="mb-7 grid size-14 place-items-center rounded-2xl bg-neutral-100 transition group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-900">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-7">{!! $programIcons[$program->category?->slug] ?? $defaultIcon !!}</svg>
         </div>
-        <h3 class="font-display text-xl font-semibold">{{ $program->title }}</h3>
-        <p class="mt-2.5 flex-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+        <h3 class="font-display text-xl font-semibold tracking-[-0.01em]">{{ $program->title }}</h3>
+        <p class="mt-3 flex-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
           {{ $program->description }}
         </p>
-        <span class="mt-6 w-fit rounded-full border border-neutral-200 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">{{ $program->category?->name }}</span>
+        <span class="mt-7 w-fit rounded-full border border-neutral-200 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-wider text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">{{ $program->category?->name }}</span>
         <a href="{{ route('program.show', $program->slug) }}" class="absolute inset-0" aria-label="Lihat detail {{ $program->title }}"></a>
       </article>
     @endforeach
   </div>
 </section>
 
+{{-- Gallery Section --}}
 <section class="border-t border-neutral-200 dark:border-neutral-800">
-  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="reveal flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
           <span class="h-px w-8 bg-current"></span>(03) — Galeri Kegiatan
         </p>
-        <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl" data-delay="100">Momen yang kami banggakan.</h2>
+        <h2 class="reveal mt-5 font-display text-3xl font-bold tracking-[-0.015em] sm:text-4xl lg:text-[2.75rem]" data-delay="100">Momen yang kami banggakan.</h2>
       </div>
-      <a href="{{ route('galeri') }}" class="reveal inline-flex items-center gap-2 rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-700 dark:hover:border-white" data-delay="200">
+      <a href="{{ route('galeri') }}" class="reveal inline-flex items-center gap-2.5 rounded-full border border-neutral-300 px-7 py-3.5 text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-700 dark:hover:border-white" data-delay="200">
         Buka Galeri
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5 19.5 4.5m0 0H8.25m11.25 0v11.25"/></svg>
       </a>
     </div>
 
-    <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="mt-14 grid grid-cols-2 gap-5 lg:grid-cols-4">
       @foreach ($galleryPreview as $index => $item)
         <a href="{{ route('galeri') }}" class="reveal group relative overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800" @if ($index !== 0) data-delay="{{ $index * 100 }}" @endif>
           <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy"
                class="aspect-[3/4] w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 text-left">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-left">
             <p class="text-sm font-semibold text-white">{{ Str::limit($item->title, 28) }}</p>
-            <p class="text-xs text-white/70">{{ $item->category?->name }}</p>
+            <p class="mt-1 text-xs text-white/70">{{ $item->category?->name }}</p>
           </div>
         </a>
       @endforeach
@@ -214,14 +219,15 @@
   </div>
 </section>
 
+{{-- Testimonial Section --}}
 @if ($testimonial)
-  <section id="testimoni" class="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-28">
-    <p class="reveal font-accent text-7xl leading-none text-neutral-300 dark:text-neutral-700">&#8220;</p>
-    <blockquote class="reveal -mt-4 font-display text-2xl font-semibold leading-snug tracking-tight sm:text-4xl sm:leading-snug" data-delay="100">
+  <section id="testimoni" class="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-32">
+    <p class="reveal font-accent text-8xl leading-none text-neutral-300 dark:text-neutral-700">&#8220;</p>
+    <blockquote class="reveal -mt-6 font-display text-2xl font-semibold leading-snug tracking-[-0.01em] sm:text-4xl sm:leading-snug" data-delay="100">
       {{ $testimonial->quote }}
     </blockquote>
-    <figcaption class="reveal mt-8 flex items-center justify-center gap-3" data-delay="200">
-      <span class="grid size-11 place-items-center rounded-full bg-neutral-900 font-display text-sm font-bold text-white dark:bg-white dark:text-neutral-900">{{ $testimonial->initials }}</span>
+    <figcaption class="reveal mt-10 flex items-center justify-center gap-4" data-delay="200">
+      <span class="grid size-12 place-items-center rounded-full bg-neutral-900 font-display text-sm font-bold text-white dark:bg-white dark:text-neutral-900">{{ $testimonial->initials }}</span>
       <span class="text-left">
         <span class="block text-sm font-semibold">{{ $testimonial->author }}</span>
         <span class="block text-xs text-neutral-500 dark:text-neutral-400">{{ $testimonial->role }}</span>
@@ -230,23 +236,24 @@
   </section>
 @endif
 
-<section class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-  <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-neutral-900 px-6 py-16 text-center text-white sm:px-16 sm:py-24 dark:bg-white dark:text-neutral-900">
+{{-- CTA Section --}}
+<section class="mx-auto max-w-6xl px-4 pb-28 sm:px-6">
+  <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-neutral-900 px-8 py-20 text-center text-white sm:px-20 sm:py-28 dark:bg-white dark:text-neutral-900">
     <div class="bg-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
     <div class="relative">
-      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.1]">
+      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-[-0.02em] sm:text-5xl sm:leading-[1.1]">
         Punya ide besar? <em class="font-accent font-normal italic">Mari eksekusi bareng.</em>
       </h2>
-      <p class="mx-auto mt-5 max-w-xl text-sm leading-relaxed opacity-60 sm:text-base">
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed opacity-60 sm:text-base">
         Entah itu turnamen baru, pentas seni, atau program sosial — pintu kami
         selalu terbuka untuk anak muda yang mau bergerak.
       </p>
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-        <a href="{{ route('kontak') }}#form-kontak" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-200 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href="{{ route('kontak') }}#form-kontak" class="inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-200 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800">
           Hubungi Kami
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
         </a>
-        <a href="{{ route('program') }}" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold transition hover:border-white dark:border-neutral-900/20 dark:hover:border-neutral-900">
+        <a href="{{ route('program') }}" class="inline-flex items-center gap-2.5 rounded-full border border-white/30 px-8 py-4 text-sm font-semibold transition hover:border-white dark:border-neutral-900/20 dark:hover:border-neutral-900">
           Lihat Program
         </a>
       </div>

@@ -69,6 +69,16 @@
     </p>
   </a>
   @endcan
+  @can('akses-peminjaman')
+  <a href="{{ route('admin.peminjaman.index') }}" class="group rounded-2xl border border-neutral-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-neutral-900">
+    <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Barang Sedang Dipinjam</p>
+    <p class="mt-3 font-display text-4xl font-bold tabular {{ $loanOverdue ? 'text-red-500' : '' }}">{{ $loanActive }}</p>
+    <p class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 transition group-hover:text-neutral-900">
+      @if ($loanOverdue) {{ $loanOverdue }} terlambat dikembalikan @else Tidak ada yang terlambat @endif
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
+    </p>
+  </a>
+  @endcan
 </div>
 
 <div class="mt-8 grid gap-6 lg:grid-cols-2">
@@ -182,6 +192,30 @@
         </li>
       @empty
         <li class="py-6 text-center text-sm text-neutral-400">Belum ada transaksi kas.</li>
+      @endforelse
+    </ul>
+  </div>
+  @endcan
+
+  @can('akses-peminjaman')
+  <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="font-display text-lg font-semibold">Peminjaman Terbaru</h2>
+      <a href="{{ route('admin.peminjaman.index') }}" class="text-xs font-semibold underline-offset-4 hover:underline">Kelola</a>
+    </div>
+    <ul class="mt-4 divide-y divide-neutral-100">
+      @forelse ($recentLoans as $loan)
+        <li class="flex items-center justify-between gap-3 py-3">
+          <span class="min-w-0">
+            <span class="block truncate text-sm font-medium">{{ $loan->item_name }} <span class="font-normal text-neutral-400">× {{ $loan->quantity }}</span></span>
+            <span class="block truncate text-xs text-neutral-400">{{ $loan->borrower_name }} — {{ $loan->loan_date->locale('id')->translatedFormat('d M Y') }}</span>
+          </span>
+          <span class="shrink-0 text-[10px] font-bold uppercase @if ($loan->isReturned()) text-emerald-600 @elseif ($loan->isOverdue()) text-red-500 @else text-amber-600 @endif">
+            {{ $loan->isReturned() ? 'Dikembalikan' : ($loan->isOverdue() ? 'Terlambat' : 'Dipinjam') }}
+          </span>
+        </li>
+      @empty
+        <li class="py-6 text-center text-sm text-neutral-400">Belum ada peminjaman barang.</li>
       @endforelse
     </ul>
   </div>

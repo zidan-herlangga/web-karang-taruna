@@ -40,7 +40,7 @@
           @if ($site->tiktok)
             <a href="{{ $site->tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"
                class="grid size-9 place-items-center rounded-lg border border-neutral-200 text-neutral-400 transition hover:border-neutral-900 hover:text-neutral-900 dark:border-neutral-700 dark:hover:border-white dark:hover:text-white">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
             </a>
           @endif
           @if ($site->youtube)
@@ -52,7 +52,7 @@
           @if ($site->phone)
             <a href="https://wa.me/{{ preg_replace('/\D/', '', $site->phone) }}" target="_blank" rel="noopener" aria-label="WhatsApp"
                class="grid size-9 place-items-center rounded-lg border border-neutral-200 text-neutral-400 transition hover:border-green-600 hover:bg-green-600 hover:text-white dark:border-neutral-700 dark:hover:border-green-500 dark:hover:bg-green-500">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </a>
           @endif
         </div>
@@ -73,7 +73,7 @@
         <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">Program</h3>
         <ul class="mt-4 space-y-2.5">
           @forelse ($footerPrograms as $fp)
-            <li><a href="{{ route('program') }}#program-{{ $fp->slug }}" class="text-sm text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{{ Str::limit($fp->title, 22) }}</a></li>
+            <li><a href="{{ route('program') }}#program-{{ $fp->slug }}" class="text-sm text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">{{ Str::limit($fp->title, 24, '...') }}</a></li>
           @empty
             <li><a href="{{ route('program') }}" class="text-sm text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Semua Program</a></li>
           @endforelse
@@ -109,7 +109,7 @@
     {{-- Bottom --}}
     <div class="flex flex-col items-center justify-between gap-3 border-t border-neutral-200 py-6 text-xs text-neutral-400 sm:flex-row dark:border-neutral-800">
       <p>&#169; <span id="year">{{ date('Y') }}</span> {{ $site->site_name }}. Hak cipta dilindungi.</p>
-      <p>Developed by <a href="https://zidanherlangga.vercel.app" class="font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white">Zidan Herlangga</a></p>
+      <p>Dikembangkan oleh <a href="https://zidanherlangga.vercel.app" class="font-medium text-neutral-500 transition hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white">Zidan Herlangga</a></p>
     </div>
   </div>
 

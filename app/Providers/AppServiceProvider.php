@@ -74,6 +74,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('akses-pengurus', fn (User $user) => $user->role === User::ROLE_SEKRETARIS);
         Gate::define('akses-pesan', fn (User $user) => $user->role === User::ROLE_SEKRETARIS);
         Gate::define('akses-pendaftaran', fn (User $user) => $user->role === User::ROLE_SEKRETARIS);
+        Gate::define('akses-peminjaman', fn (User $user) => $user->role === User::ROLE_SEKRETARIS);
         Gate::define('akses-konten', fn (User $user) => $user->role === User::ROLE_DOKUMENTASI);
         Gate::define('akses-kas', fn (User $user) => $user->role === User::ROLE_BENDAHARA);
         Gate::define('akses-pengaturan', fn (User $user) => $user->isSuperAdmin());

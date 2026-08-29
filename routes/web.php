@@ -133,6 +133,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::resource('kas', Admin\KasController::class)->except('show')->parameters(['kas' => 'transaksi']);
         });
 
+        Route::middleware('can:akses-peminjaman')->group(function () {
+            Route::get('peminjaman/export/pdf', [Admin\LoanController::class, 'exportPdf'])->name('peminjaman.export.pdf');
+            Route::get('peminjaman/export/xlsx', [Admin\LoanController::class, 'exportXlsx'])->name('peminjaman.export.xlsx');
+            Route::patch('peminjaman/{peminjaman}/kembalikan', [Admin\LoanController::class, 'return'])->name('peminjaman.return');
+            Route::resource('peminjaman', Admin\LoanController::class)->except('show')->parameters(['peminjaman' => 'peminjaman']);
+        });
+
         Route::middleware('can:akses-pesan')->group(function () {
             Route::get('pesan', [Admin\MessageController::class, 'index'])->name('messages.index');
             Route::get('pesan/{message}', [Admin\MessageController::class, 'show'])->name('messages.show');
