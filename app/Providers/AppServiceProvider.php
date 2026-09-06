@@ -10,6 +10,7 @@ use App\Models\Program;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,7 +29,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::share('site', Setting::current());
+        if (Schema::hasTable('settings')) {
+            View::share('site', Setting::current());
+        }
 
         View::composer('partials.footer', function ($view) {
             $view->with('footerPrograms', Program::query()

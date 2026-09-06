@@ -39,18 +39,16 @@ SESSION_SECURE_COOKIE=true  # cookie hanya lewat HTTPS
 2. Arahkan **Document Root** domain/subdomain ke `.../web-kartar/public`
    — bukan folder proyek! Ini kunci utama agar `.env`, `database.sqlite`,
    dan `vendor/` tidak bisa diakses browser.
-3. Buat symlink storage (via Terminal cPanel):
-   ```bash
-   cd ~/web-kartar
-   php artisan storage:link
-   ```
-   Kalau symlink gagal (beberapa hosting membatasi), buat cron/job alternatif:
-   salin `public/storage` sebagai tautan manual atau gunakan plugin cPanel "Symlink".
+3. Pastikan folder `public/storage` ikut ter-upload (folder nyata, bukan symlink).
+   Aplikasi ini menulis upload langsung ke `public/storage/` (mis. `public/storage/members/`)
+   sehingga **tidak butuh** `php artisan storage:link` dan tidak bermasalah di host tanpa SSH
+   seperti InfinityFree. Jika sebelumnya sudah ada file di `storage/app/public/`,
+   pindahkan isinya ke `public/storage/` (sekali saja, via FTP/File Manager).
 4. Pastikan folder berikut writable oleh PHP:
+   - `public/storage` (tempat file upload — dibuat otomatis, tapi pastikan bisa ditulis)
    - `storage/` (dan isinya)
    - `bootstrap/cache/`
    - `database/` (karena SQLite ditulis di sini)
-   - `public/storage`
 
 ### VPS (Nginx/Apache)
 

@@ -14,6 +14,27 @@
 
     $logoUrl = $site->logo ? asset('storage/'.$site->logo) : asset('Picture1.png');
 
+    // Normalisasi ke URL absolut HTTPS.
+    // - Path relatif → dihitung dari host request (bukan APP_URL, supaya kebal
+    //   terhadap pengaturan APP_URL yang salah seperti http://localhost).
+    // - URL absolut dengan host localhost → ganti host dengan host request.
+    // - URL absolut eksternal → cukup dipaksa HTTPS.
+    $toAbsoluteHttps = function (string $path) {
+        $requestHost = request()->getHttpHost();
+
+        if (preg_match('#^https?://#i', $path)) {
+            $urlHost = strtolower(parse_url($path, PHP_URL_HOST) ?? '');
+            if (in_array($urlHost, ['localhost', '127.0.0.1'], true)) {
+                return preg_replace('#^https?://[^/]+#i', 'https://' . $requestHost, $path);
+            }
+            return preg_replace('#^http://#i', 'https://', $path);
+        }
+
+        return 'https://' . rtrim($requestHost, '/') . '/' . ltrim($path, '/');
+    };
+
+    $canonicalHttps = $toAbsoluteHttps($canonical);
+
     $sameAs = collect([
         $site->instagram ? 'https://instagram.com/'.ltrim($site->instagram, '@') : null,
         $site->tiktok ? 'https://tiktok.com/@'.ltrim($site->tiktok, '@') : null,
@@ -66,16 +87,19 @@
 <meta property="og:site_name" content="{{ $site->site_name }}" />
 <meta property="og:title" content="{{ $seoTitle }}" />
 <meta property="og:description" content="{{ $seoDescription }}" />
-<meta property="og:url" content="{{ $canonical }}" />
-<meta property="og:image" content="{{ $seoImage ?: $logoUrl }}" />
+<meta property="og:url" content="{{ $canonicalHttps }}" />
+<meta property="og:image" content="{{ $toAbsoluteHttps($seoImage ?: $logoUrl) }}" />
+<meta property="og:image:secure_url" content="{{ $toAbsoluteHttps($seoImage ?: $logoUrl) }}" />
 <meta property="og:image:alt" content="{{ $seoTitle }}" />
+<meta property="og:image:width" content="@yield('og-image-width', '1200')" />
+<meta property="og:image:height" content="@yield('og-image-height', '630')" />
 
 {{-- Twitter/X --}}
 <meta name="twitter:card" content="{{ $seoImage ? 'summary_large_image' : 'summary' }}" />
 <meta name="twitter:title" content="{{ $seoTitle }}" />
 <meta name="twitter:description" content="{{ $seoDescription }}" />
 @if ($seoImage)
-    <meta name="twitter:image" content="{{ $seoImage }}" />
+    <meta name="twitter:image" content="{{ $toAbsoluteHttps($seoImage) }}" />
 @endif
 
 {{-- Structured data global --}}

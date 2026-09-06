@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Gallery;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
 {
@@ -36,7 +37,7 @@ class GalleryController extends Controller
         $data['image'] = $this->resolveImage($request);
 
         if (! $data['image']) {
-            return back()->withInput()->with('error', 'Unggah foto atau isi URL foto.');
+            return redirect()->route('admin.galeri.create')->withInput()->with('error', 'Unggah foto atau isi URL foto.');
         }
 
         Gallery::create($data);
@@ -55,11 +56,13 @@ class GalleryController extends Controller
     public function update(Request $request, Gallery $gallery): RedirectResponse
     {
         $data = $this->validated($request, false);
+        $newImage = $this->resolveImage($request);
 
-        if (! empty($data['remove_image'])) {
-            $this->deleteImage($gallery->image);
-            $data['image'] = null;
-        } elseif ($newImage = $this->resolveImage($request)) {
+        if (! empty($data['remove_image']) && ! $newImage) {
+            return redirect()->route('admin.galeri.edit', $gallery)->withInput()->with('error', 'Unggah foto atau isi URL foto.');
+        }
+
+        if (! empty($data['remove_image']) || $newImage) {
             $this->deleteImage($gallery->image);
             $data['image'] = $newImage;
         } else {
@@ -103,13 +106,13 @@ class GalleryController extends Controller
             return $request->file('image_file')->store('galleries', 'public');
         }
 
-        return $request->validated('image_url') ?: null;
+        return $request->input('image_url') ?: null;
     }
 
     private function deleteImage(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'http') && \Storage::disk('public')->exists($path)) {
-            \Storage::disk('public')->delete($path);
+        if ($path && ! str_starts_with($path, 'http') && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
         }
     }
 }

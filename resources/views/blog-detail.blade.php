@@ -3,8 +3,21 @@
 @section('title', $post->title . ' | ' . $setting->site_name)
 @section('description', Str::limit($post->excerpt ?: strip_tags($post->content), 155))
 @section('og-type', 'article')
+@php
+    $ogImageDims = null;
+    if ($post->image && ! str_starts_with($post->image, 'http')) {
+        $localPath = public_path('storage/' . $post->image);
+        if (is_file($localPath)) {
+            $ogImageDims = @getimagesize($localPath);
+        }
+    }
+@endphp
 @if ($post->image)
     @section('og-image', $post->image_url)
+    @if ($ogImageDims)
+        @section('og-image-width', $ogImageDims[0])
+        @section('og-image-height', $ogImageDims[1])
+    @endif
 @endif
 
 @php

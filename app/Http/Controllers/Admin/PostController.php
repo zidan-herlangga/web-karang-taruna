@@ -131,7 +131,7 @@ class PostController extends Controller
             return $request->file('image_file')->store('posts', 'public');
         }
 
-        return $request->validated('image_url') ?: null;
+        return $request->input('image_url') ?: null;
     }
 
     private function deleteImage(?string $path): void

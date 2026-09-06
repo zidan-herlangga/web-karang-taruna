@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Member;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MemberController extends Controller
 {
@@ -94,13 +95,13 @@ class MemberController extends Controller
             return $request->file('image_file')->store('members', 'public');
         }
 
-        return $request->validated('image_url') ?: null;
+        return $request->input('image_url') ?: null;
     }
 
     private function deleteImage(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'http') && \Storage::disk('public')->exists($path)) {
-            \Storage::disk('public')->delete($path);
+        if ($path && ! str_starts_with($path, 'http') && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
         }
     }
 }

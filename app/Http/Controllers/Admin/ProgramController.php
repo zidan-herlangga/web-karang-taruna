@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProgramController extends Controller
@@ -106,13 +107,13 @@ class ProgramController extends Controller
             return $request->file('image_file')->store('programs', 'public');
         }
 
-        return $request->validated('image_url') ?: null;
+        return $request->input('image_url') ?: null;
     }
 
     private function deleteImage(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'http') && \Storage::disk('public')->exists($path)) {
-            \Storage::disk('public')->delete($path);
+        if ($path && ! str_starts_with($path, 'http') && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
         }
     }
 }
